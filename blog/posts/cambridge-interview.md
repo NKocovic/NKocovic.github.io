@@ -6,6 +6,8 @@ The travelling was very, very tight. My UK visa arrived the day before I left, a
 
 The organisation in the UK is phenomenal, and Trinity was insanely helpful.
 
+<figure><video src="/blog/images/cambridge-trinity.mp4" poster="/blog/images/cambridge-trinity.jpg" autoplay muted loop playsinline preload="metadata" style="display:block;margin:0 auto;max-width:min(100%,22rem);max-height:30rem;border-radius:6px"></video></figure>
+
 I had two interviews, both just physics problems, with no questions about my personal statement. They weren't too challenging. Because time was limited, the interviewers gave me hints, which sucked, but I know it's normal.
 
 At 8 in the morning a fire alarm woke me up, and I ran outside in my pyjamas. The cleaning lady looked at me like a madman.
