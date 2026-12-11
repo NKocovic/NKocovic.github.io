@@ -1565,3 +1565,99 @@ html.theme-switch::view-transition-new(root) {
     margin: 0 0 16px;
   }
 }
+
+/* ---------- Narrow phones: the top nav (Materials, Blog, EN/SR, theme) needs the whole row ---------- */
+@media (max-width: 440px) {
+  .top-nav {
+    gap: 14px;
+  }
+
+  .top-nav .lang {
+    gap: 10px;
+  }
+}
+
+/* on the pages with the small name top left, put the name under the nav instead of beside it */
+@media (max-width: 440px) {
+  .page:has(.home-link) {
+    padding-top: 100px;
+  }
+
+  .home-link {
+    top: 56px;
+  }
+}
+
+/* ---------- Home page chooser: Materials / Projects / Blog / About me, right under the header ---------- */
+.chooser {
+  margin: 8px 0 64px;
+}
+
+.chooser ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.choice {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  transition: border-color 0.2s ease;
+}
+
+.choice:hover,
+.choice:focus-visible {
+  border-color: var(--text);
+}
+
+.choice .arrow {
+  color: var(--muted);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.choice:hover .arrow {
+  transform: translateX(3px);
+}
+
+.chooser-line {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* "Level: ..." on the Materials page */
+.level {
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.level::before {
+  content: "· ";
+}
+
+@media (max-width: 640px) {
+  .chooser {
+    margin: 20px 0 40px;
+  }
+
+  .chooser ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .choice {
+    padding: 12px 14px;
+  }
+}

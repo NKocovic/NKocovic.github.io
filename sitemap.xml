@@ -24,4 +24,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nkocovic.github.io/blog/"/>
     <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://nkocovic.github.io/sr/blog/"/>
   </url>
+  <url>
+    <loc>https://nkocovic.github.io/materials/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nkocovic.github.io/materials/"/>
+    <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://nkocovic.github.io/sr/materials/"/>
+  </url>
+  <url>
+    <loc>https://nkocovic.github.io/sr/materials/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nkocovic.github.io/materials/"/>
+    <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://nkocovic.github.io/sr/materials/"/>
+  </url>
 </urlset>

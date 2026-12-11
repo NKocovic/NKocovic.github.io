@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261211c">
+  <link rel="stylesheet" href="style.css?v=20261211f">
   <script>
     // the theme picked with the light/dark switch, if any, before the first paint
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (err) {}
@@ -60,7 +60,9 @@
     <!-- ===== Intro: name, one line about you, and your links ===== -->
     <header class="intro">
       <nav class="top-nav" aria-label="Site">
+        <a class="nav-materials" href="materials/">Materials</a>
         <a class="nav-blog" href="blog/">Blog</a>
+        <a class="nav-cv" href="cv.pdf">CV</a>
         <span class="lang">
           <span aria-current="true">EN</span>
           <a href="sr/" hreflang="sr-Latn" lang="sr-Latn">SR</a>
@@ -121,8 +123,19 @@
       </div>
     </header>
 
+    <!-- ===== Chooser: four ways in, so visitors can skip straight to what they came for ===== -->
+    <nav class="chooser" aria-label="Sections">
+      <ul>
+        <li><a class="choice" href="materials/">Materials<span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="choice" href="#projects">Projects<span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="choice" href="blog/">Blog<span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="choice" href="#about">About me<span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+      <p class="chooser-line">Preparing for a physics olympiad? My <a href="materials/">handouts and problem collections</a> are free to use.</p>
+    </nav>
+
     <!-- ===== About ===== -->
-    <section>
+    <section id="about">
       <h2>About</h2>
       <div class="prose">
         <p>I'm in my final year at Mathematical Grammar School in Belgrade. Most of my time goes into physics: competitions, research, and writing handouts for other students. I also enjoy classical music and jazz, tennis, and much more.</p>
@@ -373,7 +386,7 @@
     </section>
 
     <!-- ===== Projects: PDFs live in the projects/ folder ===== -->
-    <section>
+    <section id="projects">
       <h2>Projects</h2>
       <ul class="entries">
         <li>

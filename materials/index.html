@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materials — Nikola Kočović</title>
+  <meta name="description" content="Physics handouts, problem collections with solutions and project slides by Nikola Kočović, all in one place.">
+  <link rel="canonical" href="https://nkocovic.github.io/materials/">
+  <link rel="alternate" hreflang="en" href="https://nkocovic.github.io/materials/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://nkocovic.github.io/sr/materials/">
+  <!-- link preview shown when the page is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nikola Kočović">
+  <meta property="og:url" content="https://nkocovic.github.io/materials/">
+  <meta property="og:title" content="Materials — Nikola Kočović">
+  <meta property="og:description" content="Physics handouts, problem collections and project slides, all in one place.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://nkocovic.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../style.css?v=20261211f">
+  <script>
+    // the theme picked with the light/dark switch, if any, before the first paint
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (err) {}
+    document.documentElement.classList.add('js');
+    window.__revealFailsafe = setTimeout(function () { document.documentElement.classList.remove('js'); }, 2500);
+    // Arriving from another page of the site: skip the header's load animation, the page fade covers it.
+    addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition) return;
+      // a skipped or aborted transition (e.g. a quick second click) is fine: keep it out of the console
+      e.viewTransition.ready.catch(function () {});
+      e.viewTransition.finished.catch(function () {});
+      e.viewTransition.updateCallbackDone.catch(function () {});
+      document.documentElement.classList.add('no-intro');
+    });
+    addEventListener('pageswap', function (e) {
+      if (!e.viewTransition) return;
+      e.viewTransition.ready.catch(function () {});
+      e.viewTransition.finished.catch(function () {});
+      e.viewTransition.updateCallbackDone.catch(function () {});
+    });
+  </script>
+  <script src="../site.js?v=20261211b" defer></script>
+</head>
+<body>
+  <!-- Materials: every handout, problem collection and project PDF in one short page, so nobody has to scroll past the CV.
+       The same items are on the home page (index.html): when you add a PDF, add it to both, and to sr/materials/index.html. -->
+  <main class="page">
+    <header class="intro">
+      <nav class="top-nav" aria-label="Site">
+        <a class="nav-materials" href="./" aria-current="page">Materials</a>
+        <a class="nav-blog" href="../blog/">Blog</a>
+        <a class="nav-cv" href="../cv.pdf">CV</a>
+        <span class="lang">
+          <span aria-current="true">EN</span>
+          <a href="../sr/materials/" hreflang="sr-Latn" lang="sr-Latn">SR</a>
+        </span>
+      </nav>
+      <a class="home-link" href="../">Nikola Kočović</a>
+      <h1>Materials</h1>
+      <p class="lede">Handouts, problem collections and project slides, all free to use. Everything is a PDF.</p>
+    </header>
+
+    <section>
+      <h2>Handouts</h2>
+      <ul class="entries">
+        <li>
+          <div class="entry-head">
+            <a class="entry-title" href="../fyziklani-2027/problems.pdf">Fyziklani 2027 selection round</a>
+            <span class="meta">Dec 2026</span>
+          </div>
+          <p>15 short problems from our school's team selection, with full solutions and the results. Written with Luka Smiljanić. <span class="level">Level: national olympiad</span></p>
+          <p class="entry-links"><a href="../fyziklani-2027/problems.pdf">Problems</a><a href="../fyziklani-2027/solutions.pdf">Solutions</a><a href="../fyziklani-2027/statistics-sr.pdf" hreflang="sr">Results (Serbian)</a></p>
+        </li>
+        <li>
+          <div class="entry-head">
+            <a class="entry-title" href="../handouts/W1-wave-optics.pdf">Two Topics in Wave Optics</a>
+            <span class="meta">Sep 2026</span>
+          </div>
+          <p>Phasor diagrams and Fourier optics, with worked problems. Written with Luka Smiljanić. <span class="level">Level: IPhO</span></p>
+          <p class="entry-links"><a href="../handouts/W1-wave-optics.pdf">PDF, English</a></p>
+        </li>
+        <li>
+          <div class="entry-head">
+            <a class="entry-title" href="../handouts/E1-electrostatics-en.pdf">Electrostatics</a>
+            <span class="meta">May 2026</span>
+          </div>
+          <p>Theory and problems, written to prepare for the Balkan Physics Olympiad. <span class="level">Level: Balkan olympiad</span></p>
+          <p class="entry-links"><a href="../handouts/E1-electrostatics-en.pdf">PDF, English</a><a href="../handouts/E1-elektrostatika-sr.pdf" hreflang="sr">PDF, Serbian</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Collections of nice problems</h2>
+      <div>
+      <p class="teaser" style="margin-bottom:1.25rem">Olympiad problems sorted by topic. Many are well known, but worth going through. <span class="level">Level: national olympiad to IPhO</span></p>
+      <ul class="entries">
+        <li><div class="entry-head"><a class="entry-title" href="../collections/mechanics.pdf">Mechanics</a><span class="meta">156 problems</span></div></li>
+        <li><div class="entry-head"><a class="entry-title" href="../collections/thermodynamics.pdf">Thermodynamics</a><span class="meta">98 problems</span></div></li>
+        <li><div class="entry-head"><a class="entry-title" href="../collections/electromagnetism.pdf">Electromagnetism</a><span class="meta">112 problems</span></div></li>
+        <li><div class="entry-head"><a class="entry-title" href="../collections/optics.pdf">Optics</a><span class="meta">53 problems</span></div></li>
+        <li><div class="entry-head"><a class="entry-title" href="../collections/modern-physics.pdf">Modern Physics</a><span class="meta">26 problems</span></div></li>
+        <li><div class="entry-head"><a class="entry-title" href="../collections/astrophysics.pdf">Astrophysics</a><span class="meta">34 problems</span></div></li>
+      </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <ul class="entries">
+        <li>
+          <div class="entry-head">
+            <a class="entry-title" href="../projects/ring-fountain-sypt-2026.pdf">The Ring Fountain</a>
+            <span class="meta">May 2026</span>
+          </div>
+          <p>Why a ring dropped into water shoots up a jet, and how high it goes. SYPT 2026, team Quantum Dots.</p>
+          <p class="entry-links"><a href="../projects/ring-fountain-sypt-2026.pdf">Slides</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <span>&copy; 2026 Nikola Kočović</span>
+    </footer>
+  </main>
+</body>
+</html>
