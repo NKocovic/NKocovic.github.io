@@ -9,7 +9,7 @@ Nikola Kočović's personal website. Plain HTML and CSS, with no build step.
 | `style.css` | All styling: colours, fonts and animations are set at the top |
 | `site.js` | Scroll-in animations, "Show more" buttons, expandable rows, latest posts on the home page |
 | `sushi.js` | The sushi conveyor toy in the home page header (drag, throw, tap to hop, tap the belt for turbo) |
-| `materials/` | Materials page: every handout, collection and project PDF on one short page, linked from the top nav (Serbian: `sr/materials/`). When you add a PDF, add it here too, not only on the home page. |
+| `materials/` | Materials page: every handout and problem collection on one short page (projects stay on the home page), linked from the top nav (Serbian: `sr/materials/`). When you add a PDF, add it here too, not only on the home page. |
 | `blog/` | The blog (the Serbian blog pages live in `sr/blog/`) |
 | `blog/tierlists.json` | The tier lists shown in the Tier lists section of the blog |
 | `fonts/` | The two fonts (Inter and Newsreader), served from the site itself |
