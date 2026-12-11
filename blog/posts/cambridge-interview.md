@@ -2,7 +2,7 @@ I just got back from my interview at Cambridge, at Trinity College. Short versio
 
 ## Getting there (barely)
 
-My UK visa arrived the day before I had to leave. Not the week before. The *day* before. And I had to be back in Serbia one day after the interviews, so the whole trip was a very tight sandwich with Cambridge in the middle.
+My UK visa arrived the day before I had to leave. Not the week before. The *day* before. And I had to be back in Serbia one day after the interviews, so the whole trip was a very tight sandwich with Cambridge in the middle. The travelling was very, very tight. But I made it.
 
 How do you get to Cambridge? In my opinion, the bus. It's the best way, and you get a free tour of England through the window on the way.
 
