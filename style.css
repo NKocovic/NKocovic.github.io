@@ -1251,6 +1251,39 @@ section[hidden] {
   transition-delay: 120ms;
 }
 
+/* ---------- Bigger tap targets: an invisible hit area around small links and buttons (at least 24px, WCAG 2.2) ---------- */
+.top-nav a,
+.links a,
+.footer a,
+.entry-links a,
+.medal,
+.toy {
+  position: relative;
+}
+
+.top-nav a::after,
+.links a::after,
+.footer a::after,
+.entry-links a::after,
+.medal::after,
+.toy::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.top-nav .lang a::after {
+  inset: -8px -8px;
+}
+
+.medal::after {
+  inset: -4px -6px;
+}
+
+.toy::after {
+  inset: -8px -2px;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   display: flex;
@@ -1431,9 +1464,21 @@ h1.site-name {
 
   /* on phones a toy's equation opens as its own line under the title and pushes
      the text below down, instead of floating over it */
+  /* plain inline text, so the toy follows the title's last word (instead of dropping to a line of its own) */
   .title-with-medal {
-    flex-wrap: wrap;
-    row-gap: 0;
+    display: block;
+    min-width: 0;
+  }
+
+  .title-with-medal > .medal,
+  .title-with-medal > .toy {
+    vertical-align: -0.3em;
+    margin-left: 2px;
+  }
+
+  .title-with-medal .medal-note,
+  .title-with-medal .medal-note.is-on {
+    display: flex;
   }
 
   .medal-note,
@@ -1484,8 +1529,8 @@ h1.site-name {
 /* ---------- Light/dark switch (added to the top nav by site.js) ---------- */
 .theme-toggle {
   display: inline-flex;
-  padding: 4px;
-  margin: -4px;
+  padding: 8px;
+  margin: -8px;
   border: 0;
   background: none;
   color: var(--muted);
