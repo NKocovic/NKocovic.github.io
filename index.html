@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261211f">
+  <link rel="stylesheet" href="style.css?v=20261211g">
   <script>
     // the theme picked with the light/dark switch, if any, before the first paint
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (err) {}
@@ -61,6 +61,7 @@
     <header class="intro">
       <nav class="top-nav" aria-label="Site">
         <a class="nav-materials" href="materials/">Materials</a>
+        <a class="nav-projects" href="#projects">Projects</a>
         <a class="nav-blog" href="blog/">Blog</a>
         <a class="nav-cv" href="cv.pdf">CV</a>
         <span class="lang">
@@ -75,11 +76,9 @@
         <li><a href="mailto:koljakocovic1@gmail.com">Email</a></li>
         <li><a href="https://github.com/NKocovic">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/nkocovic">LinkedIn</a></li>
-        <li><a href="cv.pdf">CV</a></li>
       </ul>
       <!-- Sushi conveyor, side view. It is a toy (sushi.js): drag or throw a piece, tap one to make it hop, tap the belt for turbo. Same drawing in sr/index.html. -->
       <div class="sushi-toy">
-        <span class="sushi-hint" aria-hidden="true">feed my name some sushi</span>
       <svg class="sushi-line" viewBox="0 0 160 52" aria-hidden="true" focusable="false">
         <defs>
           <g id="sl-salmon">
@@ -122,17 +121,6 @@
       </svg>
       </div>
     </header>
-
-    <!-- ===== Chooser: four ways in, so visitors can skip straight to what they came for ===== -->
-    <nav class="chooser" aria-label="Sections">
-      <ul>
-        <li><a class="choice" href="materials/">Materials<span class="arrow" aria-hidden="true">→</span></a></li>
-        <li><a class="choice" href="#projects">Projects<span class="arrow" aria-hidden="true">→</span></a></li>
-        <li><a class="choice" href="blog/">Blog<span class="arrow" aria-hidden="true">→</span></a></li>
-        <li><a class="choice" href="#about">About me<span class="arrow" aria-hidden="true">→</span></a></li>
-      </ul>
-      <p class="chooser-line">Preparing for a physics olympiad? My <a href="materials/">handouts and problem collections</a> are free to use.</p>
-    </nav>
 
     <!-- ===== About ===== -->
     <section id="about">
@@ -295,93 +283,6 @@
           <span class="more-label">Show more</span>
           <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-      </div>
-    </section>
-
-    <!-- ===== Handouts: PDFs live in the handouts/ folder ===== -->
-    <section>
-      <h2>Handouts</h2>
-      <ul class="entries">
-        <li>
-          <div class="entry-head">
-            <a class="entry-title" href="fyziklani-2027/problems.pdf">Fyziklani 2027 selection round</a>
-            <span class="meta">Dec 2026</span>
-          </div>
-          <p>15 problems from the Mathematical Grammar School selection round for the Fyziklani 2027 team, with full solutions and the results. Written with Luka Smiljanić.</p>
-          <p class="entry-links"><a href="fyziklani-2027/problems.pdf">Problems (PDF)</a><a href="fyziklani-2027/solutions.pdf">Solutions (PDF)</a><a href="fyziklani-2027/statistics-sr.pdf" hreflang="sr">Results and statistics (PDF, Serbian)</a></p>
-        </li>
-        <li>
-          <div class="entry-head">
-            <span class="title-with-medal">
-              <a class="entry-title" href="handouts/W1-wave-optics.pdf">Two Topics in Wave Optics</a>
-              <!-- easter egg (site.js) -->
-              <button class="toy toy-phasor" type="button" aria-label="Phasors. Click to add them up."><svg viewBox="-2 -9 26 12" aria-hidden="true" focusable="false"><g class="ph-chain"></g><path class="ph-res" d=""/></svg></button>
-              <span class="medal-note" aria-hidden="true"><span class="mo">R</span><span class="mo">=</span><span class="mt">A</span><span class="mf"><span>sin(Nφ/2)</span><span>sin(φ/2)</span></span></span>
-            </span>
-            <span class="meta">Sep 2026</span>
-          </div>
-          <p>Phasor diagrams and Fourier optics. Written with Luka Smiljanić.</p>
-          <p class="entry-links"><a href="handouts/W1-wave-optics.pdf">PDF, English</a></p>
-        </li>
-        <li>
-          <div class="entry-head">
-            <span class="title-with-medal">
-              <a class="entry-title" href="handouts/E1-electrostatics-en.pdf">Electrostatics</a>
-              <!-- easter egg (site.js) -->
-              <button class="toy toy-pith" type="button" aria-label="Two pith balls. Click to charge them."><svg viewBox="-13 -2 26 26" aria-hidden="true" focusable="false"><path class="pb-bar" d="M-4 0H4"/><path class="pb-thread" d=""/><circle class="pb-ball" r="2.4"/><circle class="pb-ball" r="2.4"/><path class="pb-plus" d=""/></svg></button>
-              <span class="medal-note" aria-hidden="true"><span class="mt">F</span><span class="mo">=</span><span class="mt">k</span><span class="mf"><span>q²</span><span>r²</span></span></span>
-            </span>
-            <span class="meta">May 2026</span>
-          </div>
-          <p>Preparation for the Balkan Physics Olympiad.</p>
-          <p class="entry-links"><a href="handouts/E1-electrostatics-en.pdf">PDF, English</a><a href="handouts/E1-elektrostatika-sr.pdf" hreflang="sr">PDF, Serbian</a></p>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ===== Problem collections: PDFs live in collections/ (built from Physics-Handouts/bugarin). sr/index.html has the same section, left in English (not translated). ===== -->
-    <section>
-      <h2>Collections of nice problems</h2>
-      <div>
-        <p class="teaser" style="margin-bottom:1.25rem">Someone might find these useful. Many of the problems are well known, but I recommend going through them.</p>
-        <ul class="entries">
-        <li>
-          <div class="entry-head">
-            <a class="entry-title" href="collections/mechanics.pdf">Mechanics</a>
-            <span class="meta">156 problems</span>
-          </div>
-        </li>
-        <li>
-          <div class="entry-head">
-            <a class="entry-title" href="collections/thermodynamics.pdf">Thermodynamics</a>
-            <span class="meta">98 problems</span>
-          </div>
-        </li>
-        <li>
-          <div class="entry-head">
-            <a class="entry-title" href="collections/electromagnetism.pdf">Electromagnetism</a>
-            <span class="meta">112 problems</span>
-          </div>
-        </li>
-        <li>
-          <div class="entry-head">
-            <a class="entry-title" href="collections/optics.pdf">Optics</a>
-            <span class="meta">53 problems</span>
-          </div>
-        </li>
-        <li>
-          <div class="entry-head">
-            <a class="entry-title" href="collections/modern-physics.pdf">Modern Physics</a>
-            <span class="meta">26 problems</span>
-          </div>
-        </li>
-        <li>
-          <div class="entry-head">
-            <a class="entry-title" href="collections/astrophysics.pdf">Astrophysics</a>
-            <span class="meta">34 problems</span>
-          </div>
-        </li>
-      </ul>
       </div>
     </section>
 

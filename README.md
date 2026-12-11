@@ -9,13 +9,13 @@ Nikola Kočović's personal website. Plain HTML and CSS, with no build step.
 | `style.css` | All styling: colours, fonts and animations are set at the top |
 | `site.js` | Scroll-in animations, "Show more" buttons, expandable rows, latest posts on the home page |
 | `sushi.js` | The sushi conveyor toy in the home page header (drag, throw, tap to hop, tap the belt for turbo) |
-| `materials/` | Materials page: every handout and problem collection on one short page (projects stay on the home page), linked from the top nav (Serbian: `sr/materials/`). When you add a PDF, add it here too, not only on the home page. |
+| `materials/` | Materials page: every handout and problem collection on one short page (projects stay on the home page; handouts and collections are no longer on the home page), linked from the top nav (Serbian: `sr/materials/`). A new handout or collection goes here (both languages). |
 | `blog/` | The blog (the Serbian blog pages live in `sr/blog/`) |
 | `blog/tierlists.json` | The tier lists shown in the Tier lists section of the blog |
 | `fonts/` | The two fonts (Inter and Newsreader), served from the site itself |
 | `images/nikola.jpg` | The portrait on the home page |
-| `handouts/` | Handout PDFs |
-| `collections/` | Problem collections by topic (English; the section is in both index.html and sr/index.html, not translated; built from Physics-Handouts/bugarin) |
+| `handouts/` | Handout PDFs (listed on the Materials pages) |
+| `collections/` | Problem collections by topic (English; listed on materials/ and sr/materials/, not translated; built from Physics-Handouts/bugarin) |
 | `projects/` | Project PDFs (e.g. the SYPT Ring Fountain presentation) |
 | `404.html` | The page shown for a link that doesn't exist |
 | `now/` | Private "what now" page: current and next calendar event, behind a password (see below) |
