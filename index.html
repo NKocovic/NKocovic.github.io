@@ -43,7 +43,7 @@
       e.viewTransition.updateCallbackDone.catch(function () {});
     });
   </script>
-  <script src="site.js?v=20261122" defer></script>
+  <script src="site.js?v=20261211" defer></script>
   <script src="sushi.js?v=20261122" defer></script>
 </head>
 <body>
@@ -127,7 +127,7 @@
       <h2>Blog</h2>
       <div>
         <ul class="entries" id="latest-posts" data-posts="blog/" data-link="blog/" hidden></ul>
-        <p class="teaser" id="blog-teaser">No posts yet. In the meantime: where I'd eat in Belgrade, ranked.</p>
+        <p class="teaser" id="blog-teaser">Where I'd eat in Belgrade, ranked: restaurants and burek.</p>
         <p class="cta-links">
           <a class="btn" href="blog/#tierlists">Where to eat in Belgrade <span class="arrow" aria-hidden="true">→</span></a>
           <a href="blog/">The blog <span class="arrow" aria-hidden="true">→</span></a>
@@ -135,7 +135,7 @@
       </div>
     </section>
 
-    <!-- ===== Competitions: IPhO shows; the rest open with "Show all competitions" ===== -->
+    <!-- ===== Competitions: the top three show; the rest open with "Show all competitions" ===== -->
     <section>
       <h2>Competitions</h2>
       <div>
@@ -169,6 +169,20 @@
             </div>
             <p>Silver medal, Colombia.</p>
           </li>
+          <li>
+            <div class="entry-head">
+              <a class="entry-title" href="https://nbpho.ee/wp-content/uploads/2026/04/NBPhO-2026-results.pdf">Nordic-Baltic Physics Olympiad (NBPhO)</a>
+              <span class="meta">2026</span>
+            </div>
+            <p>Gold medal, 10th of 120+ contestants.</p>
+          </li>
+          <li>
+            <div class="entry-head">
+              <a class="entry-title" href="https://fyziklani.org/2026/results/">Fyziklani</a>
+              <span class="meta">2026</span>
+            </div>
+            <p>1st place of 300+ teams.</p>
+          </li>
         </ul>
         <div class="more" id="more-competitions">
           <div class="more-inner">
@@ -179,20 +193,6 @@
                   <span class="meta">2026</span>
                 </div>
                 <p>Qualified for the world final in Zurich.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <a class="entry-title" href="https://nbpho.ee/wp-content/uploads/2026/04/NBPhO-2026-results.pdf">Nordic-Baltic Physics Olympiad (NBPhO)</a>
-                  <span class="meta">2026</span>
-                </div>
-                <p>Gold medal, 10th of 120+ contestants.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <a class="entry-title" href="https://fyziklani.org/2026/results/">Fyziklani</a>
-                  <span class="meta">2026</span>
-                </div>
-                <p>1st place of 300+ teams.</p>
               </li>
               <li>
                 <div class="entry-head">
@@ -376,16 +376,16 @@
       </ul>
     </section>
 
-    <!-- ===== Outside physics: every topic shows; click one to read about it ===== -->
+    <!-- ===== Outside physics: Music starts open (aria-expanded="true" + is-open); click a topic to open or close it ===== -->
     <section>
       <h2>Outside physics</h2>
       <ul class="entries accordion">
         <li>
-          <button class="expand-head" type="button" aria-expanded="false" aria-controls="outside-music">
+          <button class="expand-head" type="button" aria-expanded="true" aria-controls="outside-music">
             <span class="entry-title">Music</span>
             <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="expand-body" id="outside-music">
+          <div class="expand-body is-open" id="outside-music">
             <div class="expand-inner">
               <p>I play piano and guitar and sing opera. I've <a href="https://www.mg.edu.rs/sr/vesti/2026/05/krf-i-vido-ostrva-secanja-bola-i-ponosa">performed in Serbia and abroad</a>, including <a href="https://www.tiktok.com/@matgimtv/video/7688061055674731797">with Goca Tržan</a> <span class="lol">(lol)</span>, and in school <a href="https://www.youtube.com/watch?v=zj7vTmDS2PU">concerts</a> and <a href="https://www.youtube.com/watch?v=JqzqeaQopqA">plays</a>. I also compose, and was a <a href="https://www.kolarac.rs/koncerti/polufinalisti-drugog-memorijalnog-takmicenja-andrija-cikic/">semi-finalist</a> at the second Andrija Čikić Memorial Competition.</p>
             </div>

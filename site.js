@@ -354,7 +354,8 @@
   document.querySelectorAll('.expand-head').forEach(function (btn) {
     var body = document.getElementById(btn.getAttribute('aria-controls'));
     if (!body) return;
-    body.inert = true;
+    // a topic marked aria-expanded="true" in the HTML starts open
+    body.inert = btn.getAttribute('aria-expanded') !== 'true';
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', String(open));
