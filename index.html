@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261211k">
+  <link rel="stylesheet" href="style.css?v=20261211l">
   <script>
     // the theme picked with the light/dark switch, if any, before the first paint
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (err) {}
@@ -305,10 +305,22 @@
           <div class="expand-body" id="outside-sport">
             <div class="expand-inner">
               <p>Tennis, skiing, golf and karate (black belt, 1st dan).</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button class="expand-head" type="button" aria-expanded="false" aria-controls="outside-photos">
+            <span class="entry-title">Photos</span>
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="expand-body" id="outside-photos">
+            <div class="expand-inner">
               <div class="photos">
                 <img class="photo-wide" src="images/gallery/tennis.jpg" alt="Night tennis on clay" width="1200" height="863" loading="lazy" decoding="async">
                 <img src="images/gallery/ski-view.jpg" alt="Skiing in the Alps" width="900" height="1200" loading="lazy" decoding="async">
                 <img src="images/gallery/ski-slope.jpg" alt="On the slope" width="900" height="1200" loading="lazy" decoding="async">
+                <img src="images/gallery/nutria.jpg" alt="Face to face with a nutria by the river" width="900" height="1200" loading="lazy" decoding="async">
+                <video src="images/gallery/stage.mp4" poster="images/gallery/stage-poster.jpg" aria-label="On stage" width="540" height="960" muted loop playsinline autoplay preload="none"></video>
               </div>
             </div>
           </div>
