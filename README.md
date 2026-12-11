@@ -14,7 +14,7 @@ Nikola Kočović's personal website. Plain HTML and CSS, with no build step.
 | `fonts/` | The two fonts (Inter and Newsreader), served from the site itself |
 | `images/nikola.jpg` | The portrait on the home page |
 | `handouts/` | Handout PDFs |
-| `collections/` | Problem collections by topic (English only; built from Physics-Handouts/bugarin) |
+| `collections/` | Problem collections by topic (English; the section is in both index.html and sr/index.html, not translated; built from Physics-Handouts/bugarin) |
 | `projects/` | Project PDFs (e.g. the SYPT Ring Fountain presentation) |
 | `404.html` | The page shown for a link that doesn't exist |
 | `now/` | Private "what now" page: current and next calendar event, behind a password (see below) |
