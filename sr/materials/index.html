@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materijali — Nikola Kočović</title>
+  <meta name="description" content="Materijali iz fizike Nikole Kočovića na jednom mestu: skripte, zbirke zadataka i slajdovi sa projekata.">
+  <link rel="canonical" href="https://nkocovic.github.io/sr/materials/">
+  <link rel="alternate" hreflang="en" href="https://nkocovic.github.io/materials/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://nkocovic.github.io/sr/materials/">
+  <!-- link preview shown when the page is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nikola Kočović">
+  <meta property="og:url" content="https://nkocovic.github.io/sr/materials/">
+  <meta property="og:title" content="Materijali — Nikola Kočović">
+  <meta property="og:description" content="Skripte, zbirke zadataka i slajdovi sa projekata, na jednom mestu.">
+  <meta property="og:locale" content="sr_RS">
+  <meta property="og:image" content="https://nkocovic.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../../style.css?v=20261211d">
+  <script>
+    // the theme picked with the light/dark switch, if any, before the first paint
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (err) {}
+    document.documentElement.classList.add('js');
+    window.__revealFailsafe = setTimeout(function () { document.documentElement.classList.remove('js'); }, 2500);
+    // Arriving from another page of the site: skip the header's load animation, the page fade covers it.
+    addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition) return;
+      // a skipped or aborted transition (e.g. a quick second click) is fine: keep it out of the console
+      e.viewTransition.ready.catch(function () {});
+      e.viewTransition.finished.catch(function () {});
+      e.viewTransition.updateCallbackDone.catch(function () {});
+      document.documentElement.classList.add('no-intro');
+    });
+    addEventListener('pageswap', function (e) {
+      if (!e.viewTransition) return;
+      e.viewTransition.ready.catch(function () {});
+      e.viewTransition.finished.catch(function () {});
+      e.viewTransition.updateCallbackDone.catch(function () {});
+    });
+  </script>
+  <script src="../../site.js?v=20261211b" defer></script>
+</head>
+<body>
+  <!-- Materijali: sve skripte, zbirke i projekti na jednoj kratkoj strani. Isto je i na početnoj (sr/index.html) i u ../../materials/index.html: kad dodaš PDF, dodaj ga na sva tri mesta. -->
+  <main class="page">
+    <header class="intro">
+      <nav class="top-nav" aria-label="Sajt">
+        <a class="nav-materials" href="./" aria-current="page">Materijali</a>
+        <a class="nav-blog" href="../blog/">Blog</a>
+        <span class="lang">
+          <a href="../../materials/" hreflang="en" lang="en">EN</a>
+          <span aria-current="true">SR</span>
+        </span>
+      </nav>
+      <a class="home-link" href="../">Nikola Kočović</a>
+      <h1>Materijali</h1>
+      <p class="lede">Skripte, zbirke zadataka i slajdovi sa projekata, slobodni za korišćenje. Sve je u PDF-u.</p>
+    </header>
+
+    <section>
+      <h2>Skripte</h2>
+      <ul class="entries">
+        <li>
+          <div class="entry-head">
+            <a class="entry-title" href="../../fyziklani-2027/problems.pdf" hreflang="en">Izborno takmičenje za Fyziklani 2027</a>
+            <span class="meta">dec 2026</span>
+          </div>
+          <p>15 zadataka sa kompletnim rešenjima i rezultatima. Koautor: Luka Smiljanić.</p>
+          <p class="entry-links"><a href="../../fyziklani-2027/problems.pdf" hreflang="en">Zadaci (engleski)</a><a href="../../fyziklani-2027/solutions.pdf" hreflang="en">Rešenja (engleski)</a><a href="../../fyziklani-2027/statistics-sr.pdf">Rezultati</a></p>
+        </li>
+        <li>
+          <div class="entry-head">
+            <a class="entry-title" href="../../handouts/W1-wave-optics.pdf" hreflang="en">Dve teme iz talasne optike</a>
+            <span class="meta">sep 2026</span>
+          </div>
+          <p>Fazorski dijagrami i Furijeova optika. Koautor: Luka Smiljanić.</p>
+          <p class="entry-links"><a href="../../handouts/W1-wave-optics.pdf" hreflang="en">PDF, engleski</a></p>
+        </li>
+        <li>
+          <div class="entry-head">
+            <a class="entry-title" href="../../handouts/E1-elektrostatika-sr.pdf">Elektrostatika</a>
+            <span class="meta">maj 2026</span>
+          </div>
+          <p>Priprema za Balkansku fizičku olimpijadu.</p>
+          <p class="entry-links"><a href="../../handouts/E1-elektrostatika-sr.pdf">PDF, srpski</a><a href="../../handouts/E1-electrostatics-en.pdf" hreflang="en">PDF, engleski</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- left in English on purpose, as on the home page -->
+    <section lang="en">
+      <h2>Collections of nice problems</h2>
+      <ul class="entries">
+        <li><div class="entry-head"><a class="entry-title" href="../../collections/mechanics.pdf">Mechanics</a><span class="meta">156 problems</span></div></li>
+        <li><div class="entry-head"><a class="entry-title" href="../../collections/thermodynamics.pdf">Thermodynamics</a><span class="meta">98 problems</span></div></li>
+        <li><div class="entry-head"><a class="entry-title" href="../../collections/electromagnetism.pdf">Electromagnetism</a><span class="meta">112 problems</span></div></li>
+        <li><div class="entry-head"><a class="entry-title" href="../../collections/optics.pdf">Optics</a><span class="meta">53 problems</span></div></li>
+        <li><div class="entry-head"><a class="entry-title" href="../../collections/modern-physics.pdf">Modern Physics</a><span class="meta">26 problems</span></div></li>
+        <li><div class="entry-head"><a class="entry-title" href="../../collections/astrophysics.pdf">Astrophysics</a><span class="meta">34 problems</span></div></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projekti</h2>
+      <ul class="entries">
+        <li>
+          <div class="entry-head">
+            <a class="entry-title" href="../../projects/ring-fountain-sypt-2026.pdf" hreflang="en">The Ring Fountain</a>
+            <span class="meta">maj 2026</span>
+          </div>
+          <p>Zašto prsten bačen u vodu izbaci mlaz i koliko visoko. TMF 2026, tim Quantum Dots.</p>
+          <p class="entry-links"><a href="../../projects/ring-fountain-sypt-2026.pdf" hreflang="en">Slajdovi (engleski)</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <span>&copy; 2026 Nikola Kočović</span>
+    </footer>
+  </main>
+</body>
+</html>

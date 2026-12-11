@@ -1565,3 +1565,25 @@ html.theme-switch::view-transition-new(root) {
     margin: 0 0 16px;
   }
 }
+
+/* ---------- Narrow phones: the top nav (Materials, Blog, EN/SR, theme) needs the whole row ---------- */
+@media (max-width: 400px) {
+  .top-nav {
+    gap: 14px;
+  }
+
+  .top-nav .lang {
+    gap: 10px;
+  }
+}
+
+/* on the pages with the small name top left, put the name under the nav instead of beside it */
+@media (max-width: 380px) {
+  .page:has(.home-link) {
+    padding-top: 100px;
+  }
+
+  .home-link {
+    top: 56px;
+  }
+}
