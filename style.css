@@ -159,7 +159,7 @@ button:focus-visible {
 }
 
 .intro {
-  padding-bottom: 64px;
+  padding-bottom: 40px;
 }
 
 h1 {
@@ -225,8 +225,7 @@ section {
   display: grid;
   grid-template-columns: 140px 1fr;
   gap: 24px;
-  padding: 40px 0;
-  border-top: 1px solid var(--rule);
+  padding: 32px 0; /* no rules between sections: whitespace separates them */
 }
 
 h2 {
@@ -1181,6 +1180,110 @@ section[hidden] {
   transition-delay: 80ms;
 }
 
+/* ---------- Video clip (Music): a YouTube link until clicked, then the player (site.js) ---------- */
+.clip {
+  margin-top: 16px;
+  max-width: 32rem;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+}
+
+.clip-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.clip-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.clip-icon circle {
+  fill: var(--text);
+}
+
+.clip-icon path {
+  fill: var(--bg);
+}
+
+.clip-play:hover .clip-icon,
+.clip-play:focus-visible .clip-icon {
+  transform: scale(1.08);
+}
+
+.clip-title {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.clip-meta {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.clip iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.js .expand-inner > .clip {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.js .expand-body.is-open .expand-inner > .clip {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+/* ---------- Bigger tap targets: an invisible hit area around small links and buttons (at least 24px, WCAG 2.2) ---------- */
+.top-nav a,
+.links a,
+.footer a,
+.entry-links a,
+.medal,
+.toy {
+  position: relative;
+}
+
+.top-nav a::after,
+.links a::after,
+.footer a::after,
+.entry-links a::after,
+.medal::after,
+.toy::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.top-nav .lang a::after {
+  inset: -8px -8px;
+}
+
+.medal::after {
+  inset: -4px -6px;
+}
+
+.toy::after {
+  inset: -8px -2px;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   display: flex;
@@ -1189,6 +1292,7 @@ section[hidden] {
   align-items: baseline;
   gap: 8px 24px;
   border-top: 1px solid var(--rule);
+  margin-top: 32px;
   padding-top: 24px;
   font-size: 0.875rem;
   color: var(--muted);
@@ -1336,7 +1440,7 @@ h1.site-name {
   }
 
   .intro {
-    padding-bottom: 48px;
+    padding-bottom: 24px;
   }
 
   .top-nav {
@@ -1360,9 +1464,21 @@ h1.site-name {
 
   /* on phones a toy's equation opens as its own line under the title and pushes
      the text below down, instead of floating over it */
+  /* plain inline text, so the toy follows the title's last word (instead of dropping to a line of its own) */
   .title-with-medal {
-    flex-wrap: wrap;
-    row-gap: 0;
+    display: block;
+    min-width: 0;
+  }
+
+  .title-with-medal > .medal,
+  .title-with-medal > .toy {
+    vertical-align: -0.3em;
+    margin-left: 2px;
+  }
+
+  .title-with-medal .medal-note,
+  .title-with-medal .medal-note.is-on {
+    display: flex;
   }
 
   .medal-note,
@@ -1383,8 +1499,8 @@ h1.site-name {
 
   section {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 32px 0;
+    gap: 8px;
+    padding: 24px 0;
   }
 
   .post {
@@ -1413,8 +1529,8 @@ h1.site-name {
 /* ---------- Light/dark switch (added to the top nav by site.js) ---------- */
 .theme-toggle {
   display: inline-flex;
-  padding: 4px;
-  margin: -4px;
+  padding: 8px;
+  margin: -8px;
   border: 0;
   background: none;
   color: var(--muted);
