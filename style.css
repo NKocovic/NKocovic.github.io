@@ -1181,6 +1181,77 @@ section[hidden] {
   transition-delay: 80ms;
 }
 
+/* ---------- Video clip (Music): a YouTube link until clicked, then the player (site.js) ---------- */
+.clip {
+  margin-top: 16px;
+  max-width: 32rem;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+}
+
+.clip-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.clip-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.clip-icon circle {
+  fill: var(--text);
+}
+
+.clip-icon path {
+  fill: var(--bg);
+}
+
+.clip-play:hover .clip-icon,
+.clip-play:focus-visible .clip-icon {
+  transform: scale(1.08);
+}
+
+.clip-title {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.clip-meta {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.clip iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.js .expand-inner > .clip {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.js .expand-body.is-open .expand-inner > .clip {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   display: flex;

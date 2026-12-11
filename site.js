@@ -364,6 +364,21 @@
     });
   });
 
+  // ---- video clip: swap the YouTube link for the player, playing only the chosen part ----
+  document.querySelectorAll('.clip-play[data-yt]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt +
+        '?start=' + a.dataset.start + '&end=' + a.dataset.end + '&autoplay=1&rel=0';
+      f.title = a.getAttribute('aria-label');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      a.replaceWith(f);
+      f.focus();
+    });
+  });
+
   // ---- "Show more" lists ----
   document.querySelectorAll('.more-toggle').forEach(function (btn) {
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
