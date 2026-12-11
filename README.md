@@ -21,7 +21,7 @@ Nikola Kočović's personal website. Plain HTML and CSS, with no build step.
 | `now/` | Private "what now" page: current and next calendar event, behind a password (see below) |
 | `og.png` | The picture shown when a link to the site is shared |
 | `sitemap.xml`, `robots.txt` | Tell search engines which pages exist |
-| `cv.pdf`, `cv-sr.pdf` | CV, English and Serbian |
+| `cv.pdf`, `cv-sr.pdf` | CV, English and Serbian, one page. Built from `cv-source/cv.tex` and `cv-source/cv-sr.tex` with `pdflatex` (the Serbian one needs the Cyrillic LaTeX fonts). |
 
 ## Writing a blog post
 
