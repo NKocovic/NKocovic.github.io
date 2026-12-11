@@ -159,7 +159,7 @@ button:focus-visible {
 }
 
 .intro {
-  padding-bottom: 64px;
+  padding-bottom: 40px;
 }
 
 h1 {
@@ -225,8 +225,7 @@ section {
   display: grid;
   grid-template-columns: 140px 1fr;
   gap: 24px;
-  padding: 40px 0;
-  border-top: 1px solid var(--rule);
+  padding: 32px 0; /* no rules between sections: whitespace separates them */
 }
 
 h2 {
@@ -1260,6 +1259,7 @@ section[hidden] {
   align-items: baseline;
   gap: 8px 24px;
   border-top: 1px solid var(--rule);
+  margin-top: 32px;
   padding-top: 24px;
   font-size: 0.875rem;
   color: var(--muted);
@@ -1407,7 +1407,7 @@ h1.site-name {
   }
 
   .intro {
-    padding-bottom: 48px;
+    padding-bottom: 24px;
   }
 
   .top-nav {
@@ -1454,8 +1454,8 @@ h1.site-name {
 
   section {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 32px 0;
+    gap: 8px;
+    padding: 24px 0;
   }
 
   .post {
