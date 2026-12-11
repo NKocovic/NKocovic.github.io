@@ -1695,3 +1695,26 @@ html.theme-switch::view-transition-new(root) {
     margin-left: auto;
   }
 }
+
+/* ---------- Photos under Sport: one wide on top, two side by side ---------- */
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--code-bg);
+}
+
+.photos .photo-wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
+}
