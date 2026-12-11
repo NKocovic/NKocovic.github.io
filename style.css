@@ -1607,26 +1607,8 @@ html.theme-switch::view-transition-new(root) {
   }
 }
 
-/* ---------- CV button: first in the links row on the home page ---------- */
-.links {
-  align-items: center;
-}
-
-.links a.cv-button {
-  display: inline-block;
-  padding: 3px 12px 4px;
-  border: 1px solid var(--text);
-  border-radius: 999px;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.links a.cv-button:hover,
-.links a.cv-button:focus-visible {
-  background: var(--text);
-  color: var(--bg);
-}
-
-.links a.cv-button::after {
-  inset: -4px;
+/* ---------- CV link: first in the links row on the home page, a little stronger than the others ---------- */
+.links a.cv-link {
+  font-weight: 500;
+  text-decoration-color: currentColor;
 }
