@@ -1567,7 +1567,7 @@ html.theme-switch::view-transition-new(root) {
 }
 
 /* ---------- Narrow phones: the top nav (Materials, Blog, EN/SR, theme) needs the whole row ---------- */
-@media (max-width: 400px) {
+@media (max-width: 440px) {
   .top-nav {
     gap: 14px;
   }
@@ -1578,7 +1578,7 @@ html.theme-switch::view-transition-new(root) {
 }
 
 /* on the pages with the small name top left, put the name under the nav instead of beside it */
-@media (max-width: 380px) {
+@media (max-width: 440px) {
   .page:has(.home-link) {
     padding-top: 100px;
   }
@@ -1588,15 +1588,9 @@ html.theme-switch::view-transition-new(root) {
   }
 }
 
-/* ---------- Home page chooser: Materials / Blog / About me, right under the header ---------- */
+/* ---------- Home page chooser: Materials / Projects / Blog / About me, right under the header ---------- */
 .chooser {
-  margin: 8px 0 72px;
-}
-
-.chooser-q {
-  margin: 0 0 14px;
-  color: var(--muted);
-  font-size: 0.9375rem;
+  margin: 8px 0 64px;
 }
 
 .chooser ul {
@@ -1604,38 +1598,30 @@ html.theme-switch::view-transition-new(root) {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .choice {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  height: 100%;
-  box-sizing: border-box;
-  padding: 16px 18px 18px;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 16px;
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--text);
   text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  transition: border-color 0.2s ease;
 }
 
 .choice:hover,
 .choice:focus-visible {
-  border-color: var(--underline);
-  background: var(--code-bg);
+  border-color: var(--text);
 }
 
-.choice-title {
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  font-weight: 500;
-}
-
-.choice-title .arrow {
-  display: inline-block;
+.choice .arrow {
   color: var(--muted);
   transition: transform 0.25s var(--ease-out);
 }
@@ -1644,23 +1630,34 @@ html.theme-switch::view-transition-new(root) {
   transform: translateX(3px);
 }
 
-.choice-note {
+.chooser-line {
+  margin: 16px 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
-  line-height: 1.4;
+}
+
+/* "Level: ..." on the Materials page */
+.level {
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.level::before {
+  content: "· ";
 }
 
 @media (max-width: 640px) {
   .chooser {
-    margin: 20px 0 48px;
+    margin: 20px 0 40px;
   }
 
   .chooser ul {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
 
   .choice {
-    padding: 12px 16px 14px;
+    padding: 12px 14px;
   }
 }

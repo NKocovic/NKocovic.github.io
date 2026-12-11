@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="../style.css?v=20261211e">
+  <link rel="stylesheet" href="../style.css?v=20261211f">
   <script>
     // the theme picked with the light/dark switch, if any, before the first paint
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (err) {}
@@ -62,6 +62,7 @@
       <nav class="top-nav" aria-label="Sajt">
         <a class="nav-materials" href="materials/">Materijali</a>
         <a class="nav-blog" href="blog/">Blog</a>
+        <a class="nav-cv" href="../cv-sr.pdf">CV</a>
         <span class="lang">
           <a href="../" hreflang="en" lang="en">EN</a>
           <span aria-current="true">SR</span>
@@ -122,14 +123,15 @@
       </div>
     </header>
 
-    <!-- ===== Chooser: three ways in, so visitors can skip straight to what they came for ===== -->
-    <nav class="chooser" aria-label="Šta želiš da pogledaš?">
-      <p class="chooser-q">Šta želiš da pogledaš?</p>
+    <!-- ===== Chooser: four ways in, so visitors can skip straight to what they came for ===== -->
+    <nav class="chooser" aria-label="Delovi sajta">
       <ul>
-        <li><a class="choice" href="materials/"><span class="choice-title">Materijali <span class="arrow" aria-hidden="true">→</span></span><span class="choice-note">Skripte, zbirke zadataka i slajdovi</span></a></li>
-        <li><a class="choice" href="blog/"><span class="choice-title">Blog <span class="arrow" aria-hidden="true">→</span></span><span class="choice-note">Objave i gde jesti u Beogradu</span></a></li>
-        <li><a class="choice" href="#about"><span class="choice-title">O meni <span class="arrow" aria-hidden="true">→</span></span><span class="choice-note">Takmičenja, iskustvo i ostalo</span></a></li>
+        <li><a class="choice" href="materials/">Materijali<span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="choice" href="#projects">Projekti<span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="choice" href="blog/">Blog<span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="choice" href="#about">O meni<span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
+      <p class="chooser-line">Spremaš se za takmičenje iz fizike? Moje <a href="materials/">skripte i zbirke zadataka</a> su slobodne za korišćenje.</p>
     </nav>
 
     <!-- ===== O meni ===== -->
@@ -384,7 +386,7 @@
     </section>
 
     <!-- ===== Projekti: PDF-ovi su u folderu ../projects/ ===== -->
-    <section>
+    <section id="projects">
       <h2>Projekti</h2>
       <ul class="entries">
         <li>
