@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261211d">
+  <link rel="stylesheet" href="style.css?v=20261211e">
   <script>
     // the theme picked with the light/dark switch, if any, before the first paint
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (err) {}
@@ -122,8 +122,18 @@
       </div>
     </header>
 
+    <!-- ===== Chooser: three ways in, so visitors can skip straight to what they came for ===== -->
+    <nav class="chooser" aria-label="What would you like to see?">
+      <p class="chooser-q">What would you like to see?</p>
+      <ul>
+        <li><a class="choice" href="materials/"><span class="choice-title">Materials <span class="arrow" aria-hidden="true">→</span></span><span class="choice-note">Handouts, problem collections and slides</span></a></li>
+        <li><a class="choice" href="blog/"><span class="choice-title">Blog <span class="arrow" aria-hidden="true">→</span></span><span class="choice-note">Posts, and where to eat in Belgrade</span></a></li>
+        <li><a class="choice" href="#about"><span class="choice-title">About me <span class="arrow" aria-hidden="true">→</span></span><span class="choice-note">Competitions, experience and the rest</span></a></li>
+      </ul>
+    </nav>
+
     <!-- ===== About ===== -->
-    <section>
+    <section id="about">
       <h2>About</h2>
       <div class="prose">
         <p>I'm in my final year at Mathematical Grammar School in Belgrade. Most of my time goes into physics: competitions, research, and writing handouts for other students. I also enjoy classical music and jazz, tennis, and much more.</p>
