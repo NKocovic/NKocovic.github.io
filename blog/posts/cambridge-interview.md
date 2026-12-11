@@ -22,4 +22,4 @@ Beyond the interviews, the whole experience was amazing: the food, the housing, 
 - Don't worry much about the personal statement in the interview. Mine never came up.
 - Ask your college for help. They're happy to give it.
 
-Thanks, Stacy. (Stacy is the admissions officer I bombarded with emails. Everyone there knew me as the visa guy.)
+Thanks, Stacey. (Stacey is the admissions officer I bombarded with emails. Everyone there knew me as the visa guy.)
