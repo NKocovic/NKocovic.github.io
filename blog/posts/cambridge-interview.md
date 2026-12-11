@@ -1,6 +1,6 @@
 I just got back from my interview at Trinity College, Cambridge.
 
-The travelling was very, very tight. My UK visa arrived the day before I left, and I had to be back in Serbia one day after the interviews. But I made it. The best way to get to Cambridge, in my opinion, is the bus.
+The travelling was very, very tight. My UK visa arrived the day before I left, and I had to be back in Serbia one day after the interviews. But I made it. The best way to get to Cambridge, in my opinion, is the bus, because you don't have to change from one kind of transport to another.
 
 ![A Ferris wheel and a Christmas tree lit up at night, seen through a bus window](/blog/images/cambridge-ferris-wheel.jpg "From the bus.")
 
@@ -21,3 +21,5 @@ Beyond the interviews, the whole experience was amazing: the food, the housing, 
 - If you've done olympiads, the interviews will feel familiar: mine were just physics problems.
 - Don't worry much about the personal statement in the interview. Mine never came up.
 - Ask your college for help. They're happy to give it.
+
+Thanks, Stacy. (Stacy is the admissions officer I bombarded with emails. Everyone there knew me as the visa guy.)
