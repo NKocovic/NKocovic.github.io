@@ -130,12 +130,14 @@ a:focus-visible {
 
 /* links inside running text (blog posts, the intro line) keep a faint underline so they read as links */
 .post a,
-.lede a {
+.lede a,
+.misc a {
   text-decoration-color: var(--underline);
 }
 
 .post a:hover,
-.lede a:hover {
+.lede a:hover,
+.misc a:hover {
   text-decoration-color: currentColor;
 }
 
@@ -1685,12 +1687,33 @@ html.theme-switch::view-transition-new(root) {
   }
 }
 
-/* ---------- Photos under Sport: one wide on top, two side by side ---------- */
+/* ---------- Miscellaneous: short paragraphs, each led by its topic ---------- */
+.misc p {
+  margin: 0 0 14px;
+  max-width: 40em;
+}
+
+.misc-label {
+  font-weight: 500;
+  color: var(--text);
+}
+
+p.misc-label {
+  margin: 22px 0 0;
+}
+
+/* ---------- "Some of my life" photos: one row of five on wide screens ---------- */
 .photos {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .photos img,
@@ -1704,9 +1727,11 @@ html.theme-switch::view-transition-new(root) {
   background: var(--code-bg);
 }
 
-.photos .photo-wide {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 10;
+@media (max-width: 640px) {
+  .photos .photo-wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
 }
 
 /* the light/dark switch sits on the footer line, after the language link */
