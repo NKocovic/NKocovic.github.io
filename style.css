@@ -1526,7 +1526,7 @@ h1.site-name {
   opacity: 0.65;
 }
 
-/* ---------- Light/dark switch (added to the top nav by site.js) ---------- */
+/* ---------- Light/dark switch (added to the footer by site.js) ---------- */
 .theme-toggle {
   display: inline-flex;
   padding: 8px;
@@ -1566,28 +1566,6 @@ html.theme-switch::view-transition-new(root) {
   }
 }
 
-/* ---------- Narrow phones: the top nav (Materials, Blog, EN/SR, theme) needs the whole row ---------- */
-@media (max-width: 440px) {
-  .top-nav {
-    gap: 14px;
-  }
-
-  .top-nav .lang {
-    gap: 10px;
-  }
-}
-
-/* on the pages with the small name top left, put the name under the nav instead of beside it */
-@media (max-width: 440px) {
-  .page:has(.home-link) {
-    padding-top: 100px;
-  }
-
-  .home-link {
-    top: 56px;
-  }
-}
-
 /* "Level: ..." on the Materials page */
 .level {
   display: block;
@@ -1596,13 +1574,6 @@ html.theme-switch::view-transition-new(root) {
   color: var(--muted);
 }
 
-
-@media (max-width: 360px) {
-  .top-nav {
-    gap: 11px;
-    font-size: 0.875rem;
-  }
-}
 
 /* ---------- CV link: first in the links row on the home page, a little stronger than the others ---------- */
 .links a.cv-link {
@@ -1718,4 +1689,9 @@ html.theme-switch::view-transition-new(root) {
 .photos .photo-wide {
   grid-column: 1 / -1;
   aspect-ratio: 16 / 10;
+}
+
+/* the light/dark switch sits on the footer line, after the language link */
+.footer .theme-toggle {
+  vertical-align: -2px;
 }

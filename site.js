@@ -272,9 +272,9 @@
     );
   } catch (err) {}
 
-  // ---- light/dark switch in the top nav ----
+  // ---- light/dark switch in the footer, after the copyright and language link ----
   // Follows the device until you click; picking the device's own theme again goes back to following it.
-  var nav = document.querySelector('.top-nav');
+  var nav = document.querySelector('.footer > span');
   if (nav) {
     var srNav = root.lang.indexOf('sr') === 0;
     var dark = window.matchMedia('(prefers-color-scheme: dark)');
@@ -308,6 +308,7 @@
       vt.finished.then(done, done);
     });
     label();
+    nav.appendChild(document.createTextNode(' · '));
     nav.appendChild(btn);
   }
 
