@@ -1700,5 +1700,5 @@ html.theme-switch::view-transition-new(root) {
 
 /* a short description on the same line as the title (Competitions) */
 .inline-desc {
-  color: var(--muted);
+  color: color-mix(in srgb, var(--muted) 72%, var(--bg));
 }
