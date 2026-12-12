@@ -265,6 +265,7 @@ h2 {
 
 .entry-title {
   font-weight: 500;
+  color: color-mix(in srgb, var(--text) 55%, var(--muted)); /* a little softer than the headings */
 }
 
 .entries p {
