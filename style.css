@@ -229,10 +229,12 @@ section {
 }
 
 h2 {
-  margin: 0;
-  font-size: 1.125rem;
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.5rem;
   font-weight: 500;
-  line-height: inherit;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
@@ -1698,6 +1700,5 @@ html.theme-switch::view-transition-new(root) {
 
 /* a short description on the same line as the title (Competitions) */
 .inline-desc {
-  white-space: nowrap; /* the dash and the words after it wrap together */
   color: var(--muted);
 }
