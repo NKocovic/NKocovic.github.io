@@ -587,6 +587,20 @@ section[hidden] {
   margin-top: 8px;
 }
 
+/* tiers: a heading line ("S tier") above its places, with a rule so each tier reads as a block */
+.tier-group:has(.tier-heading) {
+  display: block;
+  margin-top: 28px;
+}
+
+.tier-mark.tier-heading {
+  display: block;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.125rem;
+}
+
 .tier-mark {
   font-family: var(--serif);
   font-size: 1.25rem;
@@ -1701,42 +1715,41 @@ p.misc-label {
   margin: 22px 0 0;
 }
 
-/* ---------- "Some of my life" photos: one row of five on wide screens ---------- */
+/* ---------- "Some of my life" photos: justified rows, each photo at its own shape ---------- */
 .photos {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
 }
 
-@media (max-width: 640px) {
-  .photos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* a row's last photos don't stretch to fill it */
+.photos::after {
+  content: "";
+  flex: 100 1 0;
 }
 
 .photos picture {
-  display: block;
+  display: contents;
 }
 
 .photos img,
 .photos video {
   display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
+  flex: 1 1 auto;
+  width: auto;
+  height: 150px;
+  max-width: 100%;
   object-fit: cover;
+  object-position: 50% 25%; /* when a photo is cropped, keep the faces (usually near the top) */
   border-radius: 0;
   background: var(--code-bg);
 }
 
 @media (max-width: 640px) {
-  .photos .photo-wide {
-    grid-column: 1 / -1;
-  }
-
-  .photos .photo-wide img {
-    aspect-ratio: 16 / 10;
+  .photos img,
+  .photos video {
+    height: 110px;
   }
 }
 

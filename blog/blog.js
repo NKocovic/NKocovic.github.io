@@ -155,7 +155,8 @@
     var group = function (mark, items, list, rank) {
       var g = make('div', 'tier-group');
       g.dataset.tier = mark;
-      g.appendChild(make('span', 'tier-mark' + (rank ? ' is-rank' : ''), mark));
+      // a tier gets its own heading line ("S tier"); a rank stays a number in the margin
+      g.appendChild(make('span', 'tier-mark' + (rank ? ' is-rank' : ' tier-heading'), rank ? mark : (sr ? 'Nivo ' + mark : mark + ' tier')));
       var ul = make('ul', 'entries places');
       items.forEach(function (item) { ul.appendChild(place(list, item)); });
       if (!items.length) ul.appendChild(make('li', 'place-empty', '—'));
