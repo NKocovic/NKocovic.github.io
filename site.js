@@ -268,7 +268,7 @@
     console.log(
       '%c' + (sr ? 'Zdravo, radoznali.' : 'Hi there, curious one.'),
       'font: 500 15px Georgia, serif; color: #2648b8;',
-      '\n' + (sr ? 'Probaj da nahraniš moje ime sušijem, klikneš fazore i kuglice na stranici Materijali.' : 'Try feeding my name some sushi, and clicking the phasors and pith balls on the Materials page.')
+      '\n' + (sr ? 'Probaj da nahraniš moje ime sušijem.' : 'Try feeding my name some sushi.')
     );
   } catch (err) {}
 
