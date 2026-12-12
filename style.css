@@ -1689,7 +1689,7 @@ html.theme-switch::view-transition-new(root) {
 
 /* ---------- Miscellaneous: short paragraphs, each led by its topic ---------- */
 .misc p {
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   max-width: 40em;
 }
 
