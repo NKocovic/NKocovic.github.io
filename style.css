@@ -276,7 +276,12 @@ h2 {
 
 .entry-title {
   font-weight: 500;
-  color: color-mix(in srgb, var(--text) 55%, var(--muted)); /* a little softer than the headings */
+  color: color-mix(in srgb, var(--text) 55%, var(--muted)); /* plain titles: a little softer than the headings */
+}
+
+/* titles that are links stay full strength, so links stand out from plain text */
+a.entry-title {
+  color: var(--text);
 }
 
 .entries p {
@@ -1711,7 +1716,7 @@ html.theme-switch::view-transition-new(root) {
 
 /* a short description on the same line as the title (Competitions) */
 .inline-desc {
-  color: color-mix(in srgb, var(--muted) 72%, var(--bg));
+  color: var(--muted);
 }
 
 /* "Blog" heading on the home page links to the blog: arrow shows it goes somewhere */

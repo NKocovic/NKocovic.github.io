@@ -316,7 +316,7 @@
   var latest = document.getElementById('latest-posts');
   if (latest) {
     var sr = root.lang.indexOf('sr') === 0;
-    var fmt = new Intl.DateTimeFormat(sr ? 'sr-Latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    var fmt = new Intl.DateTimeFormat(sr ? 'sr-Latn' : 'en-GB', { year: 'numeric' });
     fetch(latest.dataset.posts + 'posts.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (posts) {
@@ -333,7 +333,7 @@
           var time = document.createElement('time');
           time.className = 'meta';
           time.dateTime = p.date;
-          time.textContent = fmt.format(new Date(p.date + 'T12:00:00'));
+          time.textContent = p.date.slice(0, 4);
           head.append(a, time);
           li.appendChild(head);
           li.style.animation = 'rise 0.7s var(--ease-out) both';
