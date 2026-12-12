@@ -1410,12 +1410,16 @@ h1.site-name {
     grid-column: 1;
   }
 
+  /* the portrait runs exactly from the top of the name to the bottom of the intro line */
   .intro > .portrait {
     position: static;
     grid-column: 2;
     grid-row: 1 / span 2;
     justify-self: end;
-    align-self: start;
+    align-self: stretch;
+    width: 112px;
+    height: auto;
+    margin: 10px 0 26px; /* top: the name's cap height; bottom: the intro line's last line, not its margin */
   }
 
   /* the links and the belt share the last row, whatever comes above them */
