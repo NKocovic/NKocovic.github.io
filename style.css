@@ -577,27 +577,19 @@ section[hidden] {
 
 .tier-group {
   display: grid;
-  grid-template-columns: 44px 1fr;
-  align-items: start;
-  margin-top: 32px;
-}
-
-.tier-group + .tier-group {
-  padding-top: 28px;
-  border-top: 1px solid var(--rule);
-  margin-top: 28px;
-}
-
-/* ranks: one place each, so no rule between them */
-.tier-group:has(.is-rank) + .tier-group:has(.is-rank) {
-  padding-top: 0;
+  grid-template-columns: 36px 1fr;
+  align-items: baseline;
   margin-top: 22px;
-  border-top: 0;
+}
+
+/* ranks: one place each, so they sit close together */
+.tier-group:has(.is-rank) + .tier-group:has(.is-rank) {
+  margin-top: 8px;
 }
 
 .tier-mark {
   font-family: var(--serif);
-  font-size: 1.75rem;
+  font-size: 1.25rem;
   font-weight: 500;
   line-height: 1;
   color: var(--text);
@@ -612,13 +604,16 @@ section[hidden] {
 .tier-group[data-tier="F"] .tier-mark { color: color-mix(in srgb, var(--text) 36%, var(--bg)); }
 
 .tier-mark.is-rank {
-  font-size: 1.375rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
 .places {
-  gap: 20px;
-  padding-top: 4px;
+  gap: 8px;
+}
+
+.places .place {
+  line-height: 1.5;
 }
 
 .place-map {
