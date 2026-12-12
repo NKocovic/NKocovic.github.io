@@ -223,8 +223,8 @@ h1 {
 
 section {
   display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr); /* heading above its section, not beside it */
+  gap: 12px;
   padding: 32px 0; /* no rules between sections: whitespace separates them */
 }
 
