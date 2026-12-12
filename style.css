@@ -1753,6 +1753,32 @@ p.misc-label {
   }
 }
 
+.photos [hidden] {
+  display: none;
+}
+
+/* one row only: let it stretch to the full width */
+.photos.is-collapsed::after {
+  display: none;
+}
+
+/* "More photos" under the strip: a quiet text button */
+.photos-more {
+  margin-top: 12px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.photos-more:hover,
+.photos-more:focus-visible {
+  color: var(--text);
+}
+
 /* the light/dark switch sits on the footer line, after the language link */
 .footer .theme-toggle {
   vertical-align: -2px;

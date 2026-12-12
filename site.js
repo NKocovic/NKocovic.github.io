@@ -392,4 +392,36 @@
       label.textContent = open ? btn.dataset.less : btn.dataset.more;
     });
   });
+
+  // ---- "Some of my life": one random row of photos each visit, the rest behind "More photos" ----
+  // Without JavaScript every photo shows.
+  var photos = document.querySelector('.photos');
+  if (photos) {
+    var srP = root.lang.indexOf('sr') === 0;
+    var items = [].slice.call(photos.children);
+    for (var i = items.length - 1; i > 0; i--) {
+      var r = Math.floor(Math.random() * (i + 1));
+      var tmp = items[i]; items[i] = items[r]; items[r] = tmp;
+    }
+    items.forEach(function (el) { photos.appendChild(el); });
+    // keep whatever lands on the first row (the photos' own shapes decide how many fit)
+    // a <picture> is display: contents, so measure the image inside it
+    var y = function (el) { return (el.tagName === 'PICTURE' ? el.querySelector('img') : el).offsetTop; };
+    var top = y(items[0]);
+    var rest = items.filter(function (el) { return y(el) > top; });
+    if (rest.length) {
+      rest.forEach(function (el) { el.hidden = true; });
+      photos.classList.add('is-collapsed');
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'photos-more';
+      more.textContent = srP ? 'Još fotografija' : 'More photos';
+      more.addEventListener('click', function () {
+        rest.forEach(function (el) { el.hidden = false; });
+        photos.classList.remove('is-collapsed');
+        more.remove();
+      });
+      photos.after(more);
+    }
+  }
 })();
