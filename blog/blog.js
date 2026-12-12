@@ -59,11 +59,6 @@
 
         head.append(titleWrap, time);
         li.appendChild(head);
-        if (p.summary) {
-          var s = document.createElement('p');
-          s.textContent = p.summary;
-          li.appendChild(s);
-        }
         li.style.animation = 'rise 0.7s var(--ease-out) both';
         li.style.animationDelay = i * 60 + 'ms';
         list.appendChild(li);

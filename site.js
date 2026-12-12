@@ -336,11 +336,6 @@
           time.textContent = fmt.format(new Date(p.date + 'T12:00:00'));
           head.append(a, time);
           li.appendChild(head);
-          if (p.summary) {
-            var s = document.createElement('p');
-            s.textContent = p.summary;
-            li.appendChild(s);
-          }
           li.style.animation = 'rise 0.7s var(--ease-out) both';
           li.style.animationDelay = i * 70 + 'ms';
           latest.appendChild(li);
