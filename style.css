@@ -230,10 +230,10 @@ section {
 
 h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 500;
   line-height: inherit;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .prose p {
@@ -1694,4 +1694,10 @@ html.theme-switch::view-transition-new(root) {
 /* the light/dark switch sits on the footer line, after the language link */
 .footer .theme-toggle {
   vertical-align: -2px;
+}
+
+/* a short description on the same line as the title (Competitions) */
+.inline-desc {
+  white-space: nowrap; /* the dash and the words after it wrap together */
+  color: var(--muted);
 }
