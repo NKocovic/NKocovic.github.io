@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261211l">
+  <link rel="stylesheet" href="style.css?v=20261212r">
   <script>
     // the theme picked with the light/dark switch, if any, before the first paint
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (err) {}
@@ -50,7 +50,7 @@
       e.viewTransition.updateCallbackDone.catch(function () {});
     });
   </script>
-  <script src="site.js?v=20261211c" defer></script>
+  <script src="site.js?v=20261212e" defer></script>
   <script src="sushi.js?v=20261122" defer></script>
 </head>
 <body>
@@ -59,16 +59,12 @@
 
     <!-- ===== Intro: name, one line about you, and your links ===== -->
     <header class="intro">
-      <nav class="top-nav" aria-label="Site">
-        <a class="nav-materials" href="materials/">Materials</a>
-        <a class="nav-blog" href="blog/">Blog</a>
-        <a class="nav-cv" href="cv.pdf">CV</a>
-      </nav>
       <span class="portrait"><img src="images/nikola.jpg" alt="Nikola Kočović" width="112" height="140" decoding="async"></span>
       <h1 class="site-name">Nikola Kočović</h1>
-      <p class="lede">Final-year student at Mathematical Grammar School, Belgrade, and IPhO 2026 silver medallist. Mostly physics: competitions, research and handouts. Also music, tennis and good food.</p>
+      <p class="lede">In my last year of <a href="https://www.mg.edu.rs/" title="Mathematical Grammar School, Belgrade">MG</a>. Looking for a place to study. Mostly into good food and music.</p>
       <ul class="links">
         <li><a class="cv-link" href="cv.pdf">CV</a></li>
+        <li><a href="materials/">Handouts</a></li>
         <li><a href="mailto:koljakocovic1@gmail.com">Email</a></li>
         <li><a href="https://github.com/NKocovic">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/nkocovic">LinkedIn</a></li>
@@ -120,212 +116,89 @@
 
     <!-- ===== Blog: the latest posts appear here by themselves (site.js reads blog/posts.json) ===== -->
     <section>
-      <h2>Blog</h2>
+      <h2><a href="blog/">Blog</a></h2>
       <div>
         <ul class="entries" id="latest-posts" data-posts="blog/" data-link="blog/" hidden></ul>
         <p class="teaser" id="blog-teaser"><a href="blog/#tierlists">Where I'd eat in Belgrade</a>, ranked: restaurants and burek.</p>
       </div>
     </section>
 
-    <!-- ===== Competitions: the top three show; the rest open with "Show all competitions" ===== -->
+    <!-- ===== Competitions: the top three; the full list is in the CV ===== -->
     <section>
-      <h2>Competitions</h2>
+      <h2>Most relevant competitions</h2>
       <div>
         <ul class="entries">
           <li>
             <div class="entry-head">
-              <a class="entry-title" href="https://ipho2026.com/final-results">International Physics Olympiad (IPhO)</a>
+              <span class="title-line"><a class="entry-title" href="https://ipho2026.com/final-results">International Physics Olympiad (IPhO)</a>&nbsp;<span class="inline-desc">—&nbsp;Silver medal, Colombia</span></span>
               <span class="meta">2026</span>
             </div>
-            <p>Silver medal, Colombia.</p>
           </li>
           <li>
             <div class="entry-head">
-              <a class="entry-title" href="https://nbpho.ee/wp-content/uploads/2026/04/NBPhO-2026-results.pdf">Nordic-Baltic Physics Olympiad (NBPhO)</a>
+              <span class="title-line"><a class="entry-title" href="https://nbpho.ee/wp-content/uploads/2026/04/NBPhO-2026-results.pdf">Nordic-Baltic Physics Olympiad (NBPhO)</a>&nbsp;<span class="inline-desc">—&nbsp;Gold medal</span></span>
               <span class="meta">2026</span>
             </div>
-            <p>Gold medal, 10th of 120+.</p>
           </li>
           <li>
             <div class="entry-head">
-              <a class="entry-title" href="https://fyziklani.org/2026/results/">Fyziklani</a>
+              <span class="title-line"><a class="entry-title" href="https://fyziklani.org/2026/results/">Fyziklani</a>&nbsp;<span class="inline-desc">—&nbsp;1st place</span></span>
               <span class="meta">2026</span>
             </div>
-            <p>1st place of 300+ teams.</p>
           </li>
         </ul>
-        <div class="more" id="more-competitions">
-          <div class="more-inner">
-            <ul class="entries">
-              <li>
-                <div class="entry-head">
-                  <a class="entry-title" href="https://www.df.uns.ac.rs/takmicenjefizikasrednje/IPhO.html">International Young Physicists' Tournament (IYPT)</a>
-                  <span class="meta">2026</span>
-                </div>
-                <p>Qualified for the world final, Zurich.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <a class="entry-title" href="https://www.df.uns.ac.rs/takmicenjefizikasrednje/Documents/2026/SFO%20BPO/2026%20SFO%20ukupno.pdf">Serbian Physics Olympiad</a>
-                  <span class="meta">2026</span>
-                </div>
-                <p>2nd prize, competing a year up.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <a class="entry-title" href="https://physicsbrawl.org/2025/results/">Physics Brawl Online</a>
-                  <span class="meta">2025</span>
-                </div>
-                <p>4th place of 1000+ teams.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <span class="entry-title">International Olympiad of Knowledge</span>
-                  <span class="meta">2026</span>
-                </div>
-                <p>Gold in English and Physics, best singing. Antalya.</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <button class="more-toggle" type="button" aria-expanded="false" aria-controls="more-competitions" data-more="Show all competitions" data-less="Show less">
-          <span class="more-label">Show all competitions</span>
-          <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
       </div>
     </section>
 
-    <!-- ===== Experience: entries inside .more are hidden until "Show more" is clicked ===== -->
+    <!-- ===== Experience: the current roles; the rest are in the CV ===== -->
     <section>
       <h2>Experience</h2>
       <div>
         <ul class="entries">
           <li>
             <div class="entry-head">
-              <a class="entry-title" href="https://aipho.org/people#team">Problem writer, AIPhO</a>
-              <span class="meta">Nov 2026–now</span>
+              <span class="title-line"><a class="entry-title" href="https://aipho.org/people#team">Problem writer, AIPhO</a>&nbsp;<span class="inline-desc">—&nbsp;Writing AI-hard problems</span></span>
+              <span class="meta">2026–now</span>
             </div>
-            <p>Problems for a physics olympiad for AI models.</p>
           </li>
           <li>
             <div class="entry-head">
-              <a class="entry-title" href="https://ariesai.org">Research intern, AriesAI</a>
-              <span class="meta">Oct 2026–now</span>
+              <span class="title-line"><a class="entry-title" href="https://ariesai.org">Research intern, AriesAI</a>&nbsp;<span class="inline-desc">—&nbsp;Serbian speech recognition</span></span>
+              <span class="meta">2026–now</span>
             </div>
-            <p>Serbian speech recognition with Whisper.</p>
           </li>
         </ul>
-        <div class="more" id="more-experience">
-          <div class="more-inner">
-            <ul class="entries">
-              <li>
-                <div class="entry-head">
-                  <span class="entry-title">Olympiad classes, Mathematical Grammar School</span>
-                  <span class="meta">2026–now</span>
-                </div>
-                <p>Extra physics classes for olympiad students.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <span class="entry-title">Tutor</span>
-                  <span class="meta">Mar 2024–now</span>
-                </div>
-                <p>Physics and maths for advanced students.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <a class="entry-title" href="https://akronolo.rs">Akronolo</a>
-                  <span class="meta">Aug 2023–now</span>
-                </div>
-                <p>Built and maintain the company website.</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <button class="more-toggle" type="button" aria-expanded="false" aria-controls="more-experience" data-more="Show more" data-less="Show less">
-          <span class="more-label">Show more</span>
-          <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
       </div>
     </section>
 
-    <!-- ===== Projects: PDFs live in the projects/ folder ===== -->
-    <section id="projects">
-      <h2>Projects</h2>
-      <ul class="entries">
-        <li>
-          <div class="entry-head">
-            <a class="entry-title" href="projects/ring-fountain-sypt-2026.pdf">The Ring Fountain</a>
-            <span class="meta">May 2026</span>
-          </div>
-          <p>Why a ring dropped into water shoots up a jet. SYPT 2026.</p>
-        </li>
-      </ul>
-    </section>
 
-    <!-- ===== Outside physics: all topics start closed; click a topic to open or close it ===== -->
+    <!-- ===== Miscellaneous: plain paragraphs, photos below ===== -->
     <section>
-      <h2>Outside physics</h2>
-      <ul class="entries accordion">
-        <li>
-          <button class="expand-head" type="button" aria-expanded="false" aria-controls="outside-music">
-            <span class="entry-title">Music</span>
-            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="expand-body" id="outside-music">
-            <div class="expand-inner">
-              <p>Piano, guitar and opera. I've <a href="https://www.mg.edu.rs/sr/vesti/2026/05/krf-i-vido-ostrva-secanja-bola-i-ponosa">performed in Serbia and abroad</a>, including <a href="https://www.tiktok.com/@matgimtv/video/7688061055674731797">with Goca Tržan</a> <span class="lol">(lol)</span>, and in school <a href="https://www.youtube.com/watch?v=zj7vTmDS2PU">concerts</a> and <a href="https://www.youtube.com/watch?v=JqzqeaQopqA">plays</a>. I also compose (<a href="https://www.kolarac.rs/koncerti/polufinalisti-drugog-memorijalnog-takmicenja-andrija-cikic/">semi-finalist</a>, Andrija Čikić Competition).</p>
-              <!-- singing clip: a link to YouTube that site.js turns into the player (only that part of the stream) on click -->
-              <div class="clip">
-                <a class="clip-play" href="https://www.youtube.com/watch?v=ddEPj-Wujjg&amp;t=4470s" data-yt="ddEPj-Wujjg" data-start="4470" data-end="4630" aria-label="Play the video: singing at the International Olympiad of Knowledge, Antalya 2026, 2 minutes 40 seconds">
-                  <svg class="clip-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19"/><path d="M16 13.5v13l10.5-6.5z"/></svg>
-                  <span class="clip-title">Singing at the International Olympiad of Knowledge</span>
-                  <span class="clip-meta">Antalya 2026 · 2:40 · YouTube</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button class="expand-head" type="button" aria-expanded="false" aria-controls="outside-writing">
-            <span class="entry-title">Writing and painting</span>
-            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="expand-body" id="outside-writing">
-            <div class="expand-inner">
-              <p>Poems (<a href="https://svetionik.hilandar.org/konkurs/%d0%bd%d0%b8%d0%ba%d0%be%d0%bb%d0%b0-%d0%ba%d0%be%d1%87%d0%be%d0%b2%d0%b8%d1%9b-3%d0%b1-%d1%80%d0%b0%d0%b7%d1%80%d0%b5%d0%b4-%d0%bc%d0%b0%d1%82%d0%b5%d0%bc%d0%b0%d1%82%d0%b8%d1%87%d0%ba%d0%b0-%d0%b3/">won a competition</a>, prize: a visit to Hilandar) and painting.</p>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button class="expand-head" type="button" aria-expanded="false" aria-controls="outside-sport">
-            <span class="entry-title">Sport</span>
-            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="expand-body" id="outside-sport">
-            <div class="expand-inner">
-              <p>Tennis, skiing, golf and karate (black belt, 1st dan).</p>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button class="expand-head" type="button" aria-expanded="false" aria-controls="outside-photos">
-            <span class="entry-title">Photos</span>
-            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="expand-body" id="outside-photos">
-            <div class="expand-inner">
-              <div class="photos">
-                <img class="photo-wide" src="images/gallery/tennis.jpg" alt="Night tennis on clay" width="1200" height="863" loading="lazy" decoding="async">
+      <h2>Miscellaneous</h2>
+      <div class="misc">
+        <p>I play the piano, a bit of guitar and like <a href="https://www.youtube.com/watch?v=ddEPj-Wujjg&amp;t=4470s">singing opera</a>, and love <a href="https://www.mg.edu.rs/sr/vesti/2026/05/krf-i-vido-ostrva-secanja-bola-i-ponosa">performing</a> (and have with <a href="https://www.tiktok.com/@matgimtv/video/7688061055674731797">Goca Tržan</a>). I also <a href="https://www.kolarac.rs/koncerti/polufinalisti-drugog-memorijalnog-takmicenja-andrija-cikic/">compose</a> when I have time, <a href="https://svetionik.hilandar.org/konkurs/%d0%bd%d0%b8%d0%ba%d0%be%d0%bb%d0%b0-%d0%ba%d0%be%d1%87%d0%be%d0%b2%d0%b8%d1%9b-3%d0%b1-%d1%80%d0%b0%d0%b7%d1%80%d0%b5%d0%b4-%d0%bc%d0%b0%d1%82%d0%b5%d0%bc%d0%b0%d1%82%d0%b8%d1%87%d0%ba%d0%b0-%d0%b3/">write</a> and paint. I do sports like skiing, tennis, golf…</p>
+        <div class="photos">
+                <picture class="photo-wide"><source media="(min-width: 641px)" srcset="images/gallery/tennis-crop.jpg" width="420" height="560"><img src="images/gallery/tennis.jpg" alt="Night tennis on clay" width="1200" height="863" loading="lazy" decoding="async"></picture>
                 <img src="images/gallery/ski-view.jpg" alt="Skiing in the Alps" width="900" height="1200" loading="lazy" decoding="async">
                 <img src="images/gallery/ski-slope.jpg" alt="On the slope" width="900" height="1200" loading="lazy" decoding="async">
                 <img src="images/gallery/nutria.jpg" alt="Face to face with a nutria by the river" width="900" height="1200" loading="lazy" decoding="async">
+                <img src="images/gallery/bled-boat.jpg" alt="Rowing on a lake with friends" width="1024" height="767" loading="lazy" decoding="async">
+                <img src="images/gallery/golf.jpg" alt="Raking a bunker on the golf course" width="768" height="1024" loading="lazy" decoding="async">
+                <img src="images/gallery/dinner.jpg" alt="Dinner with friends and live music" width="1024" height="768" loading="lazy" decoding="async">
+                <img src="images/gallery/ipho-team.jpg" alt="With the Serbian team and our medals at IPhO 2026" width="1182" height="665" loading="lazy" decoding="async">
+                <img src="images/gallery/medals.jpg" alt="With medals after a competition" width="768" height="1024" loading="lazy" decoding="async">
+                <img src="images/gallery/concert-meeting.jpg" alt="After a concert" width="768" height="1024" loading="lazy" decoding="async">
+                <img src="images/gallery/monastery.jpg" alt="Visiting a monastery" width="1182" height="665" loading="lazy" decoding="async">
+                <img src="images/gallery/beach-night.jpg" alt="A beach at night" width="1024" height="768" loading="lazy" decoding="async">
+                <img src="images/gallery/event.jpg" alt="At an event" width="1086" height="724" loading="lazy" decoding="async">
+                <img src="images/gallery/theatre.jpg" alt="Curtain call at the theatre" width="768" height="717" loading="lazy" decoding="async">
+                <img src="images/gallery/gym.jpg" alt="At the gym" width="665" height="804" loading="lazy" decoding="async">
+                <img src="images/gallery/jam.jpg" alt="Playing guitar with friends" width="1024" height="768" loading="lazy" decoding="async">
+                <img src="images/gallery/piano.jpg" alt="Playing a street piano" width="665" height="651" loading="lazy" decoding="async">
+                <img src="images/gallery/opera.jpg" alt="At the opera" width="768" height="1024" loading="lazy" decoding="async">
                 <video src="images/gallery/stage.mp4" poster="images/gallery/stage-poster.jpg" aria-label="On stage" width="540" height="960" muted loop playsinline autoplay preload="none"></video>
               </div>
-            </div>
-          </div>
-        </li>
-      </ul>
+      </div>
     </section>
 
     <footer class="footer">

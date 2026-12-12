@@ -268,13 +268,13 @@
     console.log(
       '%c' + (sr ? 'Zdravo, radoznali.' : 'Hi there, curious one.'),
       'font: 500 15px Georgia, serif; color: #2648b8;',
-      '\n' + (sr ? 'Probaj da nahraniš moje ime sušijem, klikneš fazore i kuglice na stranici Materijali.' : 'Try feeding my name some sushi, and clicking the phasors and pith balls on the Materials page.')
+      '\n' + (sr ? 'Probaj da nahraniš moje ime sušijem.' : 'Try feeding my name some sushi.')
     );
   } catch (err) {}
 
-  // ---- light/dark switch in the top nav ----
+  // ---- light/dark switch in the footer, after the copyright and language link ----
   // Follows the device until you click; picking the device's own theme again goes back to following it.
-  var nav = document.querySelector('.top-nav');
+  var nav = document.querySelector('.footer > span');
   if (nav) {
     var srNav = root.lang.indexOf('sr') === 0;
     var dark = window.matchMedia('(prefers-color-scheme: dark)');
@@ -308,6 +308,7 @@
       vt.finished.then(done, done);
     });
     label();
+    nav.appendChild(document.createTextNode(' · '));
     nav.appendChild(btn);
   }
 
@@ -315,7 +316,7 @@
   var latest = document.getElementById('latest-posts');
   if (latest) {
     var sr = root.lang.indexOf('sr') === 0;
-    var fmt = new Intl.DateTimeFormat(sr ? 'sr-Latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    var fmt = new Intl.DateTimeFormat(sr ? 'sr-Latn' : 'en-GB', { year: 'numeric' });
     fetch(latest.dataset.posts + 'posts.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (posts) {
@@ -332,14 +333,9 @@
           var time = document.createElement('time');
           time.className = 'meta';
           time.dateTime = p.date;
-          time.textContent = fmt.format(new Date(p.date + 'T12:00:00'));
+          time.textContent = p.date.slice(0, 4);
           head.append(a, time);
           li.appendChild(head);
-          if (p.summary) {
-            var s = document.createElement('p');
-            s.textContent = p.summary;
-            li.appendChild(s);
-          }
           li.style.animation = 'rise 0.7s var(--ease-out) both';
           li.style.animationDelay = i * 70 + 'ms';
           latest.appendChild(li);
@@ -396,4 +392,36 @@
       label.textContent = open ? btn.dataset.less : btn.dataset.more;
     });
   });
+
+  // ---- "Some of my life": one random row of photos each visit, the rest behind "More photos" ----
+  // Without JavaScript every photo shows.
+  var photos = document.querySelector('.photos');
+  if (photos) {
+    var srP = root.lang.indexOf('sr') === 0;
+    var items = [].slice.call(photos.children);
+    for (var i = items.length - 1; i > 0; i--) {
+      var r = Math.floor(Math.random() * (i + 1));
+      var tmp = items[i]; items[i] = items[r]; items[r] = tmp;
+    }
+    items.forEach(function (el) { photos.appendChild(el); });
+    // keep whatever lands on the first row (the photos' own shapes decide how many fit)
+    // a <picture> is display: contents, so measure the image inside it
+    var y = function (el) { return (el.tagName === 'PICTURE' ? el.querySelector('img') : el).offsetTop; };
+    var top = y(items[0]);
+    var rest = items.filter(function (el) { return y(el) > top; });
+    if (rest.length) {
+      rest.forEach(function (el) { el.hidden = true; });
+      photos.classList.add('is-collapsed');
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'photos-more';
+      more.textContent = srP ? 'Još fotografija' : 'More photos';
+      more.addEventListener('click', function () {
+        rest.forEach(function (el) { el.hidden = false; });
+        photos.classList.remove('is-collapsed');
+        more.remove();
+      });
+      photos.after(more);
+    }
+  }
 })();

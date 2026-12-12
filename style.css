@@ -117,7 +117,7 @@ body {
 a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--underline);
+  text-decoration-color: transparent; /* no underline until hover; see the .post / .lede rule below */
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: color 0.3s ease, text-decoration-color 0.3s ease;
@@ -125,6 +125,19 @@ a {
 
 a:hover,
 a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* links inside running text (blog posts, the intro line) keep a faint underline so they read as links */
+.post a,
+.lede a,
+.misc a {
+  text-decoration-color: var(--underline);
+}
+
+.post a:hover,
+.lede a:hover,
+.misc a:hover {
   text-decoration-color: currentColor;
 }
 
@@ -223,17 +236,19 @@ h1 {
 
 section {
   display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr); /* heading above its section, not beside it */
+  gap: 12px;
   padding: 32px 0; /* no rules between sections: whitespace separates them */
 }
 
 h2 {
-  margin: 0;
-  font-size: 1rem;
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.5rem;
   font-weight: 500;
-  line-height: inherit;
-  color: var(--muted);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text);
 }
 
 .prose p {
@@ -263,6 +278,12 @@ h2 {
 
 .entry-title {
   font-weight: 500;
+  color: color-mix(in srgb, var(--text) 55%, var(--muted)); /* plain titles: a little softer than the headings */
+}
+
+/* titles that are links stay full strength, so links stand out from plain text */
+a.entry-title {
+  color: var(--text);
 }
 
 .entries p {
@@ -429,7 +450,7 @@ h2 {
   max-height: 30rem;
   width: auto;
   height: auto;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 /* a photo with a caption: ![alt](photo.jpg "Caption") */
@@ -556,27 +577,33 @@ section[hidden] {
 
 .tier-group {
   display: grid;
-  grid-template-columns: 44px 1fr;
-  align-items: start;
-  margin-top: 32px;
+  grid-template-columns: 36px 1fr;
+  align-items: baseline;
+  margin-top: 22px;
 }
 
-.tier-group + .tier-group {
-  padding-top: 28px;
-  border-top: 1px solid var(--rule);
+/* ranks: one place each, so they sit close together */
+.tier-group:has(.is-rank) + .tier-group:has(.is-rank) {
+  margin-top: 8px;
+}
+
+/* tiers: a heading line ("S tier") above its places, with a rule so each tier reads as a block */
+.tier-group:has(.tier-heading) {
+  display: block;
   margin-top: 28px;
 }
 
-/* ranks: one place each, so no rule between them */
-.tier-group:has(.is-rank) + .tier-group:has(.is-rank) {
-  padding-top: 0;
-  margin-top: 22px;
-  border-top: 0;
+.tier-mark.tier-heading {
+  display: block;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.125rem;
 }
 
 .tier-mark {
   font-family: var(--serif);
-  font-size: 1.75rem;
+  font-size: 1.25rem;
   font-weight: 500;
   line-height: 1;
   color: var(--text);
@@ -591,13 +618,16 @@ section[hidden] {
 .tier-group[data-tier="F"] .tier-mark { color: color-mix(in srgb, var(--text) 36%, var(--bg)); }
 
 .tier-mark.is-rank {
-  font-size: 1.375rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
 .places {
-  gap: 20px;
-  padding-top: 4px;
+  gap: 8px;
+}
+
+.places .place {
+  line-height: 1.5;
 }
 
 .place-map {
@@ -1371,7 +1401,7 @@ h1.site-name {
   right: 24px;
   width: 112px;
   height: 140px;
-  border-radius: 4px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--code-bg);
 }
@@ -1389,12 +1419,16 @@ h1.site-name {
     grid-column: 1;
   }
 
+  /* the portrait runs exactly from the top of the name to the bottom of the intro line */
   .intro > .portrait {
     position: static;
     grid-column: 2;
     grid-row: 1 / span 2;
     justify-self: end;
-    align-self: start;
+    align-self: stretch;
+    width: 112px;
+    height: auto;
+    margin: 10px 0 26px; /* top: the name's cap height; bottom: the intro line's last line, not its margin */
   }
 
   /* the links and the belt share the last row, whatever comes above them */
@@ -1526,7 +1560,7 @@ h1.site-name {
   opacity: 0.65;
 }
 
-/* ---------- Light/dark switch (added to the top nav by site.js) ---------- */
+/* ---------- Light/dark switch (added to the footer by site.js) ---------- */
 .theme-toggle {
   display: inline-flex;
   padding: 8px;
@@ -1566,28 +1600,6 @@ html.theme-switch::view-transition-new(root) {
   }
 }
 
-/* ---------- Narrow phones: the top nav (Materials, Blog, EN/SR, theme) needs the whole row ---------- */
-@media (max-width: 440px) {
-  .top-nav {
-    gap: 14px;
-  }
-
-  .top-nav .lang {
-    gap: 10px;
-  }
-}
-
-/* on the pages with the small name top left, put the name under the nav instead of beside it */
-@media (max-width: 440px) {
-  .page:has(.home-link) {
-    padding-top: 100px;
-  }
-
-  .home-link {
-    top: 56px;
-  }
-}
-
 /* "Level: ..." on the Materials page */
 .level {
   display: block;
@@ -1597,17 +1609,9 @@ html.theme-switch::view-transition-new(root) {
 }
 
 
-@media (max-width: 360px) {
-  .top-nav {
-    gap: 11px;
-    font-size: 0.875rem;
-  }
-}
-
 /* ---------- CV link: first in the links row on the home page, a little stronger than the others ---------- */
 .links a.cv-link {
   font-weight: 500;
-  text-decoration-color: currentColor;
 }
 
 /* ---------- Phones: roomier header, titles get the full width, the belt sits beside the links ---------- */
@@ -1696,26 +1700,98 @@ html.theme-switch::view-transition-new(root) {
   }
 }
 
-/* ---------- Photos under Sport: one wide on top, two side by side ---------- */
+/* ---------- Miscellaneous: short paragraphs, each led by its topic ---------- */
+.misc p {
+  margin: 0 0 18px;
+  max-width: 40em;
+}
+
+.misc-label {
+  font-weight: 500;
+  color: var(--text);
+}
+
+p.misc-label {
+  margin: 22px 0 0;
+}
+
+/* ---------- "Some of my life" photos: justified rows, each photo at its own shape ---------- */
 .photos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 10px;
+}
+
+/* a row's last photos don't stretch to fill it */
+.photos::after {
+  content: "";
+  flex: 100 1 0;
+}
+
+.photos picture {
+  display: contents;
 }
 
 .photos img,
 .photos video {
   display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
+  flex: 1 1 auto;
+  width: auto;
+  height: 150px;
+  max-width: 100%;
   object-fit: cover;
-  border-radius: 6px;
+  object-position: 50% 25%; /* when a photo is cropped, keep the faces (usually near the top) */
+  border-radius: 0;
   background: var(--code-bg);
 }
 
-.photos .photo-wide {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 10;
+@media (max-width: 640px) {
+  .photos img,
+  .photos video {
+    height: 110px;
+  }
+}
+
+.photos [hidden] {
+  display: none;
+}
+
+/* one row only: let it stretch to the full width */
+.photos.is-collapsed::after {
+  display: none;
+}
+
+/* "More photos" under the strip: a quiet text button */
+.photos-more {
+  margin-top: 12px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.photos-more:hover,
+.photos-more:focus-visible {
+  color: var(--text);
+}
+
+/* the light/dark switch sits on the footer line, after the language link */
+.footer .theme-toggle {
+  vertical-align: -2px;
+}
+
+/* a short description on the same line as the title (Competitions) */
+.inline-desc {
+  color: var(--muted);
+}
+
+/* "Blog" heading on the home page links to the blog: arrow shows it goes somewhere */
+h2 a::after {
+  content: " →";
+  color: var(--muted);
+  font-size: 0.8em;
 }

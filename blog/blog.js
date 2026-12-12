@@ -59,11 +59,6 @@
 
         head.append(titleWrap, time);
         li.appendChild(head);
-        if (p.summary) {
-          var s = document.createElement('p');
-          s.textContent = p.summary;
-          li.appendChild(s);
-        }
         li.style.animation = 'rise 0.7s var(--ease-out) both';
         li.style.animationDelay = i * 60 + 'ms';
         list.appendChild(li);
@@ -139,29 +134,29 @@
       a.rel = 'noopener';
       return a;
     };
+    // one line per place: the name (a Google Maps link) — my note, then what to try
     var place = function (list, item) {
       if (typeof item === 'string') item = { name: item };
       var li = make('li', 'place');
-      var head = make('div', 'entry-head');
-      var name = make(item.link ? 'a' : 'span', 'entry-title', tr(item.name));
-      if (item.link) name.href = item.link;
-      head.appendChild(name);
-      var map = mapLink(list, item);
-      if (map) head.appendChild(map);
-      li.appendChild(head);
-      if (item.note) li.appendChild(make('p', null, tr(item.note)));
-      if (item.try) {
-        var t = make('p', 'place-try');
-        t.appendChild(make('span', 'place-try-label', tierText.tryLabel));
-        t.appendChild(document.createTextNode(tr(item.try)));
-        li.appendChild(t);
+      var href = item.link;
+      if (!href && (list.maps || item.map)) {
+        var q = item.map || (tr(item.name).replace(/\s*\(.*?\)/g, '') + ' ' + list.maps);
+        href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
       }
+      var name = make(href ? 'a' : 'span', 'entry-title', tr(item.name));
+      if (href) { name.href = href; name.target = '_blank'; name.rel = 'noopener'; }
+      li.appendChild(name);
+      var bits = [];
+      if (item.note) bits.push(tr(item.note));
+      if (item.try) bits.push(tierText.tryLabel + ': ' + tr(item.try).replace(/^\w/, function (c) { return c.toLowerCase(); }));
+      if (bits.length) li.appendChild(make('span', 'inline-desc', ' \u2014 ' + bits.join(' ')));
       return li;
     };
     var group = function (mark, items, list, rank) {
       var g = make('div', 'tier-group');
       g.dataset.tier = mark;
-      g.appendChild(make('span', 'tier-mark' + (rank ? ' is-rank' : ''), mark));
+      // a tier gets its own heading line ("S tier"); a rank stays a number in the margin
+      g.appendChild(make('span', 'tier-mark' + (rank ? ' is-rank' : ' tier-heading'), rank ? mark : (sr ? 'Nivo ' + mark : mark + ' tier')));
       var ul = make('ul', 'entries places');
       items.forEach(function (item) { ul.appendChild(place(list, item)); });
       if (!items.length) ul.appendChild(make('li', 'place-empty', '—'));
@@ -179,14 +174,6 @@
           if (list.id) sec.id = list.id;
           sec.appendChild(make('h2', null, tr(list.label) || tr(list.title)));
           var body = make('div', 'tierlist-body');
-          var head = make('div', 'entry-head tierlist-head');
-          head.appendChild(make('h3', null, tr(list.title)));
-          if (list.updated) {
-            var time = make('time', 'meta', tierText.updated + ' ' + formatDate(list.updated));
-            time.dateTime = list.updated;
-            head.appendChild(time);
-          }
-          body.appendChild(head);
           if (list.note) body.appendChild(make('p', 'tierlist-note', tr(list.note)));
           if (list.ranked) {
             list.ranked.forEach(function (item, i) { body.appendChild(group(String(i + 1), [item], list, true)); });

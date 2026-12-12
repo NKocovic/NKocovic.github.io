@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="../style.css?v=20261211l">
+  <link rel="stylesheet" href="../style.css?v=20261212r">
   <script>
     // the theme picked with the light/dark switch, if any, before the first paint
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (err) {}
@@ -50,7 +50,7 @@
       e.viewTransition.updateCallbackDone.catch(function () {});
     });
   </script>
-  <script src="../site.js?v=20261211c" defer></script>
+  <script src="../site.js?v=20261212e" defer></script>
   <script src="../sushi.js?v=20261122" defer></script>
 </head>
 <body>
@@ -59,16 +59,12 @@
 
     <!-- ===== Uvod: ime, jedna rečenica o tebi i linkovi ===== -->
     <header class="intro">
-      <nav class="top-nav" aria-label="Sajt">
-        <a class="nav-materials" href="materials/">Materijali</a>
-        <a class="nav-blog" href="blog/">Blog</a>
-        <a class="nav-cv" href="../cv-sr.pdf">CV</a>
-      </nav>
       <span class="portrait"><img src="../images/nikola.jpg" alt="Nikola Kočović" width="112" height="140" decoding="async"></span>
       <h1 class="site-name">Nikola Kočović</h1>
-      <p class="lede">Maturant Matematičke gimnazije u Beogradu i srebrni medaljista na IPhO 2026. Uglavnom fizika: takmičenja, istraživanje i skripte. Volim i muziku, tenis i dobru hranu.</p>
+      <p class="lede">Maturant <a href="https://www.mg.edu.rs/" title="Matematička gimnazija, Beograd">MG</a>, u potrazi za studijama. Volim muziku i dobru hranu.</p>
       <ul class="links">
         <li><a class="cv-link" href="../cv-sr.pdf">CV</a></li>
+        <li><a href="materials/">Skripte</a></li>
         <li><a href="mailto:koljakocovic1@gmail.com">Imejl</a></li>
         <li><a href="https://github.com/NKocovic">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/nkocovic">LinkedIn</a></li>
@@ -120,212 +116,89 @@
 
     <!-- ===== Blog: najnovije objave se pojavljuju same (site.js čita ../blog/posts.json) ===== -->
     <section>
-      <h2>Blog</h2>
+      <h2><a href="blog/">Blog</a></h2>
       <div>
         <ul class="entries" id="latest-posts" data-posts="../blog/" data-link="blog/" hidden></ul>
         <p class="teaser" id="blog-teaser"><a href="blog/#tierlists">Gde bih jeo u Beogradu</a>, po redu: restorani i burek.</p>
       </div>
     </section>
 
-    <!-- ===== Takmičenja: prva tri se vide; ostala se otvaraju dugmetom ===== -->
+    <!-- ===== Takmičenja: prva tri; ceo spisak je u CV-ju ===== -->
     <section>
-      <h2>Takmičenja</h2>
+      <h2>Najvažnija takmičenja</h2>
       <div>
         <ul class="entries">
           <li>
             <div class="entry-head">
-              <a class="entry-title" href="https://ipho2026.com/final-results">Međunarodna fizička olimpijada (IPhO)</a>
+              <span class="title-line"><a class="entry-title" href="https://ipho2026.com/final-results">Međunarodna fizička olimpijada (IPhO)</a>&nbsp;<span class="inline-desc">—&nbsp;Srebrna medalja, Kolumbija</span></span>
               <span class="meta">2026</span>
             </div>
-            <p>Srebrna medalja, Kolumbija.</p>
           </li>
           <li>
             <div class="entry-head">
-              <a class="entry-title" href="https://nbpho.ee/wp-content/uploads/2026/04/NBPhO-2026-results.pdf">Nordijsko-baltička fizička olimpijada (NBPhO)</a>
+              <span class="title-line"><a class="entry-title" href="https://nbpho.ee/wp-content/uploads/2026/04/NBPhO-2026-results.pdf">Nordijsko-baltička fizička olimpijada (NBPhO)</a>&nbsp;<span class="inline-desc">—&nbsp;Zlatna medalja</span></span>
               <span class="meta">2026</span>
             </div>
-            <p>Zlatna medalja, 10. od 120+.</p>
           </li>
           <li>
             <div class="entry-head">
-              <a class="entry-title" href="https://fyziklani.org/2026/results/">Fyziklani</a>
+              <span class="title-line"><a class="entry-title" href="https://fyziklani.org/2026/results/">Fyziklani</a>&nbsp;<span class="inline-desc">—&nbsp;1. mesto</span></span>
               <span class="meta">2026</span>
             </div>
-            <p>1. mesto među 300+ timova.</p>
           </li>
         </ul>
-        <div class="more" id="more-competitions">
-          <div class="more-inner">
-            <ul class="entries">
-              <li>
-                <div class="entry-head">
-                  <a class="entry-title" href="https://www.df.uns.ac.rs/takmicenjefizikasrednje/IPhO.html">Međunarodni turnir mladih fizičara (IYPT)</a>
-                  <span class="meta">2026</span>
-                </div>
-                <p>Plasman na svetsko finale, Cirih.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <a class="entry-title" href="https://www.df.uns.ac.rs/takmicenjefizikasrednje/Documents/2026/SFO%20BPO/2026%20SFO%20ukupno.pdf">Srpska fizička olimpijada</a>
-                  <span class="meta">2026</span>
-                </div>
-                <p>2. nagrada, u konkurenciji starijeg razreda.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <a class="entry-title" href="https://physicsbrawl.org/2025/results/">Physics Brawl Online</a>
-                  <span class="meta">2025</span>
-                </div>
-                <p>4. mesto među 1000+ timova.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <span class="entry-title">Međunarodna olimpijada znanja</span>
-                  <span class="meta">2026</span>
-                </div>
-                <p>Zlato iz engleskog i fizike, najbolje pevanje. Antalija.</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <button class="more-toggle" type="button" aria-expanded="false" aria-controls="more-competitions" data-more="Prikaži sva takmičenja" data-less="Prikaži manje">
-          <span class="more-label">Prikaži sva takmičenja</span>
-          <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
       </div>
     </section>
 
-    <!-- ===== Iskustvo: stavke u .more su skrivene dok se ne klikne „Prikaži još“ ===== -->
+    <!-- ===== Iskustvo: trenutne uloge; ostalo je u CV-ju ===== -->
     <section>
       <h2>Iskustvo</h2>
       <div>
         <ul class="entries">
           <li>
             <div class="entry-head">
-              <a class="entry-title" href="https://aipho.org/people#team" hreflang="en">Autor zadataka, AIPhO</a>
-              <span class="meta">nov 2026 – danas</span>
+              <span class="title-line"><a class="entry-title" href="https://aipho.org/people#team" hreflang="en">Autor zadataka, AIPhO</a>&nbsp;<span class="inline-desc">—&nbsp;Pišem zadatke teške za AI</span></span>
+              <span class="meta">2026–danas</span>
             </div>
-            <p>Zadaci za olimpijadu iz fizike za AI modele.</p>
           </li>
           <li>
             <div class="entry-head">
-              <a class="entry-title" href="https://ariesai.org">Istraživačka praksa, AriesAI</a>
-              <span class="meta">okt 2026 – danas</span>
+              <span class="title-line"><a class="entry-title" href="https://ariesai.org">Istraživačka praksa, AriesAI</a>&nbsp;<span class="inline-desc">—&nbsp;Prepoznavanje srpskog govora</span></span>
+              <span class="meta">2026–danas</span>
             </div>
-            <p>Prepoznavanje srpskog govora (Whisper).</p>
           </li>
         </ul>
-        <div class="more" id="more-experience">
-          <div class="more-inner">
-            <ul class="entries">
-              <li>
-                <div class="entry-head">
-                  <span class="entry-title">Dodatna nastava iz fizike, Matematička gimnazija</span>
-                  <span class="meta">2026 – danas</span>
-                </div>
-                <p>Dodatna nastava iz fizike za olimpijce.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <span class="entry-title">Privatni časovi</span>
-                  <span class="meta">mar 2024 – danas</span>
-                </div>
-                <p>Fizika i matematika za napredne učenike.</p>
-              </li>
-              <li>
-                <div class="entry-head">
-                  <a class="entry-title" href="https://akronolo.rs">Akronolo</a>
-                  <span class="meta">avg 2023 – danas</span>
-                </div>
-                <p>Napravio sam i održavam sajt kompanije.</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <button class="more-toggle" type="button" aria-expanded="false" aria-controls="more-experience" data-more="Prikaži još" data-less="Prikaži manje">
-          <span class="more-label">Prikaži još</span>
-          <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
       </div>
     </section>
 
-    <!-- ===== Projekti: PDF-ovi su u folderu ../projects/ ===== -->
-    <section id="projects">
-      <h2>Projekti</h2>
-      <ul class="entries">
-        <li>
-          <div class="entry-head">
-            <a class="entry-title" href="../projects/ring-fountain-sypt-2026.pdf" hreflang="en">The Ring Fountain</a>
-            <span class="meta">maj 2026</span>
-          </div>
-          <p>Zašto prsten bačen u vodu izbaci mlaz. TMF 2026.</p>
-        </li>
-      </ul>
-    </section>
 
-    <!-- ===== Van fizike: sve teme se vide; klik otvara opis ===== -->
+    <!-- ===== Razno: obični pasusi, fotografije ispod ===== -->
     <section>
-      <h2>Van fizike</h2>
-      <ul class="entries accordion">
-        <li>
-          <button class="expand-head" type="button" aria-expanded="false" aria-controls="outside-music">
-            <span class="entry-title">Muzika</span>
-            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="expand-body" id="outside-music">
-            <div class="expand-inner">
-              <p>Klavir, gitara i opera. <a href="https://www.mg.edu.rs/sr/vesti/2026/05/krf-i-vido-ostrva-secanja-bola-i-ponosa">Nastupao sam u zemlji i inostranstvu</a>, između ostalog i <a href="https://www.tiktok.com/@matgimtv/video/7688061055674731797">sa Gocom Tržan</a> <span class="lol">(lol)</span>, i na školskim <a href="https://www.youtube.com/watch?v=zj7vTmDS2PU">koncertima</a> i u <a href="https://www.youtube.com/watch?v=JqzqeaQopqA">predstavama</a>. Komponujem (<a href="https://www.kolarac.rs/koncerti/polufinalisti-drugog-memorijalnog-takmicenja-andrija-cikic/">polufinalista</a> takmičenja „Andrija Čikić“).</p>
-              <!-- singing clip: a link to YouTube that site.js turns into the player (only that part of the stream) on click -->
-              <div class="clip">
-                <a class="clip-play" href="https://www.youtube.com/watch?v=ddEPj-Wujjg&amp;t=4470s" data-yt="ddEPj-Wujjg" data-start="4470" data-end="4630" aria-label="Pusti video: pevam na Međunarodnoj olimpijadi znanja, Antalija 2026, 2 minuta i 40 sekundi">
-                  <svg class="clip-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19"/><path d="M16 13.5v13l10.5-6.5z"/></svg>
-                  <span class="clip-title">Pevam na Međunarodnoj olimpijadi znanja</span>
-                  <span class="clip-meta">Antalija 2026 · 2:40 · YouTube</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button class="expand-head" type="button" aria-expanded="false" aria-controls="outside-writing">
-            <span class="entry-title">Pisanje i slikanje</span>
-            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="expand-body" id="outside-writing">
-            <div class="expand-inner">
-              <p>Pesme (<a href="https://svetionik.hilandar.org/konkurs/%d0%bd%d0%b8%d0%ba%d0%be%d0%bb%d0%b0-%d0%ba%d0%be%d1%87%d0%be%d0%b2%d0%b8%d1%9b-3%d0%b1-%d1%80%d0%b0%d0%b7%d1%80%d0%b5%d0%b4-%d0%bc%d0%b0%d1%82%d0%b5%d0%bc%d0%b0%d1%82%d0%b8%d1%87%d0%ba%d0%b0-%d0%b3/">pobeda na konkursu</a>, nagrada: poseta Hilandaru) i slikanje.</p>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button class="expand-head" type="button" aria-expanded="false" aria-controls="outside-sport">
-            <span class="entry-title">Sport</span>
-            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="expand-body" id="outside-sport">
-            <div class="expand-inner">
-              <p>Tenis, skijanje, golf i karate (crni pojas, 1. dan).</p>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button class="expand-head" type="button" aria-expanded="false" aria-controls="outside-photos">
-            <span class="entry-title">Fotografije</span>
-            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="expand-body" id="outside-photos">
-            <div class="expand-inner">
-              <div class="photos">
-                <img class="photo-wide" src="../images/gallery/tennis.jpg" alt="Noćni tenis na šljaci" width="1200" height="863" loading="lazy" decoding="async">
+      <h2>Razno</h2>
+      <div class="misc">
+        <p>Sviram klavir, pomalo gitaru i volim da <a href="https://www.youtube.com/watch?v=ddEPj-Wujjg&amp;t=4470s">pevam operu</a>, a obožavam da <a href="https://www.mg.edu.rs/sr/vesti/2026/05/krf-i-vido-ostrva-secanja-bola-i-ponosa">nastupam</a> (nastupao sam i sa <a href="https://www.tiktok.com/@matgimtv/video/7688061055674731797">Gocom Tržan</a>). <a href="https://www.kolarac.rs/koncerti/polufinalisti-drugog-memorijalnog-takmicenja-andrija-cikic/">Komponujem</a> kad stignem, <a href="https://svetionik.hilandar.org/konkurs/%d0%bd%d0%b8%d0%ba%d0%be%d0%bb%d0%b0-%d0%ba%d0%be%d1%87%d0%be%d0%b2%d0%b8%d1%9b-3%d0%b1-%d1%80%d0%b0%d0%b7%d1%80%d0%b5%d0%b4-%d0%bc%d0%b0%d1%82%d0%b5%d0%bc%d0%b0%d1%82%d0%b8%d1%87%d0%ba%d0%b0-%d0%b3/">pišem</a> i slikam. Bavim se sportovima kao što su skijanje, tenis, golf…</p>
+        <div class="photos">
+                <picture class="photo-wide"><source media="(min-width: 641px)" srcset="../images/gallery/tennis-crop.jpg" width="420" height="560"><img src="../images/gallery/tennis.jpg" alt="Noćni tenis na šljaci" width="1200" height="863" loading="lazy" decoding="async"></picture>
                 <img src="../images/gallery/ski-view.jpg" alt="Skijanje na Alpima" width="900" height="1200" loading="lazy" decoding="async">
                 <img src="../images/gallery/ski-slope.jpg" alt="Na stazi" width="900" height="1200" loading="lazy" decoding="async">
                 <img src="../images/gallery/nutria.jpg" alt="Oči u oči sa nutrijom kraj reke" width="900" height="1200" loading="lazy" decoding="async">
+                <img src="../images/gallery/bled-boat.jpg" alt="Veslanje na jezeru sa prijateljima" width="1024" height="767" loading="lazy" decoding="async">
+                <img src="../images/gallery/golf.jpg" alt="Grabljam bunker na golf terenu" width="768" height="1024" loading="lazy" decoding="async">
+                <img src="../images/gallery/dinner.jpg" alt="Večera sa prijateljima uz živu muziku" width="1024" height="768" loading="lazy" decoding="async">
+                <img src="../images/gallery/ipho-team.jpg" alt="Sa srpskom ekipom i medaljama na IPhO 2026" width="1182" height="665" loading="lazy" decoding="async">
+                <img src="../images/gallery/medals.jpg" alt="Sa medaljama posle takmičenja" width="768" height="1024" loading="lazy" decoding="async">
+                <img src="../images/gallery/concert-meeting.jpg" alt="Posle koncerta" width="768" height="1024" loading="lazy" decoding="async">
+                <img src="../images/gallery/monastery.jpg" alt="U poseti manastiru" width="1182" height="665" loading="lazy" decoding="async">
+                <img src="../images/gallery/beach-night.jpg" alt="Plaža noću" width="1024" height="768" loading="lazy" decoding="async">
+                <img src="../images/gallery/event.jpg" alt="Na jednom događaju" width="1086" height="724" loading="lazy" decoding="async">
+                <img src="../images/gallery/theatre.jpg" alt="Klanjanje na kraju predstave" width="768" height="717" loading="lazy" decoding="async">
+                <img src="../images/gallery/gym.jpg" alt="U teretani" width="665" height="804" loading="lazy" decoding="async">
+                <img src="../images/gallery/jam.jpg" alt="Sviramo gitaru sa prijateljima" width="1024" height="768" loading="lazy" decoding="async">
+                <img src="../images/gallery/piano.jpg" alt="Sviram klavir na ulici" width="665" height="651" loading="lazy" decoding="async">
+                <img src="../images/gallery/opera.jpg" alt="U operi" width="768" height="1024" loading="lazy" decoding="async">
                 <video src="../images/gallery/stage.mp4" poster="../images/gallery/stage-poster.jpg" aria-label="Na sceni" width="540" height="960" muted loop playsinline autoplay preload="none"></video>
               </div>
-            </div>
-          </div>
-        </li>
-      </ul>
+      </div>
     </section>
 
     <footer class="footer">
