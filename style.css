@@ -1713,3 +1713,10 @@ html.theme-switch::view-transition-new(root) {
 .inline-desc {
   color: color-mix(in srgb, var(--muted) 72%, var(--bg));
 }
+
+/* "Blog" heading on the home page links to the blog: arrow shows it goes somewhere */
+h2 a::after {
+  content: " →";
+  color: var(--muted);
+  font-size: 0.8em;
+}
