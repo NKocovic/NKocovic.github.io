@@ -284,9 +284,8 @@
     btn.className = 'theme-toggle';
     btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>';
     var label = function () {
-      var ruNav = root.lang.indexOf('ru') === 0;
-      var next = current() === 'dark' ? (srNav ? 'svetlu' : ruNav ? 'светлую' : 'light') : (srNav ? 'tamnu' : ruNav ? 'тёмную' : 'dark');
-      btn.setAttribute('aria-label', srNav ? 'Prebaci na ' + next + ' temu' : ruNav ? 'Включить ' + next + ' тему' : 'Switch to ' + next + ' theme');
+      var next = current() === 'dark' ? (srNav ? 'svetlu' : 'light') : (srNav ? 'tamnu' : 'dark');
+      btn.setAttribute('aria-label', srNav ? 'Prebaci na ' + next + ' temu' : 'Switch to ' + next + ' theme');
       btn.title = btn.getAttribute('aria-label');
     };
     var apply = function (theme) {
@@ -416,7 +415,7 @@
       var more = document.createElement('button');
       more.type = 'button';
       more.className = 'photos-more';
-      more.textContent = srP ? 'Još fotografija' : root.lang.indexOf('ru') === 0 ? 'Ещё фото' : 'More photos';
+      more.textContent = srP ? 'Još fotografija' : 'More photos';
       more.addEventListener('click', function () {
         rest.forEach(function (el) { el.hidden = false; });
         photos.classList.remove('is-collapsed');

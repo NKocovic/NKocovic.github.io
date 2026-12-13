@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Private Russian version: not linked from anywhere, not in the sitemap, not indexed. -->
+  <!-- Private Russian blog (for one reader). Not linked from anywhere, not in the sitemap, not indexed.
+       Everything it shows is served from this site: no YouTube, Google or other outside services. -->
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <title>Никола Кочович</title>
+  <title>Блог · Никола Кочович</title>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -23,6 +24,16 @@
     .ru-lock button { font: inherit; font-size: 1rem; background: none; border: 0; padding: 10px 0; color: var(--text); cursor: pointer;
                       text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
     [hidden] { display: none !important; }
+    /* the blog itself: plain, larger text, photos big and full width */
+    .post { font-size: 1.1875rem; line-height: 1.7; }
+    .post .ru-post-title { margin-top: 0; font-size: 1.9rem; }
+    .ru-date { color: var(--muted); font-size: 1rem; margin-top: -0.4em !important; }
+    .ru-tip { margin: 16px 0 0; font-size: 1.0625rem; color: var(--muted); max-width: 32em; }
+    .ru-tip a { color: var(--text); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
+    .post figure { margin: 2rem 0; }
+    .post figure a { display: block; text-decoration: none; }
+    .post img, .post video { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; max-height: 80vh; border-radius: 4px; }
+    .post figcaption { font-size: 1rem; }
   </style>
 </head>
 <body>
@@ -31,7 +42,7 @@
        A link ending in #<password> opens it directly; the password is then removed from the address bar. -->
   <main class="page" id="page">
     <header class="intro" id="lockWrap" hidden>
-      <h1 class="site-name">Никола Кочович</h1>
+      <h1 class="site-name">Блог</h1>
       <form class="ru-lock" id="lock">
         <input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" aria-label="Пароль">
         <button>Открыть</button>
@@ -61,11 +72,6 @@
     var html = JSON.parse(new TextDecoder().decode(plain)).html;
     store.set(password);
     $('page').innerHTML = html;
-    // now that the page is there, run the usual site scripts on it
-    document.documentElement.classList.add('js');
-    ['../site.js?v=20261213ru', '../sushi.js?v=20261122'].forEach(function (src) {
-      var s = document.createElement('script'); s.src = src; document.body.appendChild(s);
-    });
   }
 
   function showLock(msg) { $('lockWrap').hidden = false; $('err').textContent = msg || ''; $('pw').focus(); }
