@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Private Russian version: not linked from anywhere, not in the sitemap, not indexed. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Никола Кочович</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=20261212r">
+  <script>
+    // the theme picked with the light/dark switch on the main site, if any
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (err) {}
+  </script>
+  <style>
+    .ru-lock { display: flex; gap: 12px; flex-wrap: wrap; max-width: 32em; }
+    .ru-lock input { flex: 1 1 200px; font: inherit; font-family: var(--sans); font-size: 1rem; padding: 10px 0;
+                     border: 0; border-bottom: 1px solid var(--underline); background: transparent; color: var(--text); border-radius: 0; }
+    .ru-lock input:focus { outline: none; border-bottom-color: var(--accent); }
+    .ru-lock button { font: inherit; font-size: 1rem; background: none; border: 0; padding: 10px 0; color: var(--text); cursor: pointer;
+                      text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- The page itself is encrypted in content.json (AES-GCM, key from the password via PBKDF2;
+       see scripts/ru_build.py). Without the password there is nothing readable here.
+       A link ending in #<password> opens it directly; the password is then removed from the address bar. -->
+  <main class="page" id="page">
+    <header class="intro" id="lockWrap" hidden>
+      <h1 class="site-name">Никола Кочович</h1>
+      <form class="ru-lock" id="lock">
+        <input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" aria-label="Пароль">
+        <button>Открыть</button>
+      </form>
+      <p class="lede" id="err" style="margin-top:12px"></p>
+    </header>
+  </main>
+<script>
+(function () {
+  var KEY = 'ru-password';
+  var $ = function (id) { return document.getElementById(id); };
+  var store = {
+    get: function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+    set: function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} },
+    clear: function () { try { localStorage.removeItem(KEY); } catch (e) {} }
+  };
+  var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+
+  async function open(password) {
+    var res = await fetch('content.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('fetch');
+    var file = await res.json();
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(file.salt), iterations: file.iter },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(file.iv) }, key, b64(file.ct));
+    var html = JSON.parse(new TextDecoder().decode(plain)).html;
+    store.set(password);
+    $('page').innerHTML = html;
+    // now that the page is there, run the usual site scripts on it
+    document.documentElement.classList.add('js');
+    ['../site.js?v=20261213ru', '../sushi.js?v=20261122'].forEach(function (src) {
+      var s = document.createElement('script'); s.src = src; document.body.appendChild(s);
+    });
+  }
+
+  function showLock(msg) { $('lockWrap').hidden = false; $('err').textContent = msg || ''; $('pw').focus(); }
+  var why = function (err) { return err && err.message === 'fetch' ? 'Не удалось загрузить страницу.' : 'Неверный пароль.'; };
+
+  $('lock').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('err').textContent = 'Открываю…';
+    open($('pw').value).catch(function (err) { showLock(why(err)); });
+  });
+
+  addEventListener('hashchange', function () { if (location.hash.length > 1) location.reload(); });
+  var fromLink = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : null;
+  if (fromLink) history.replaceState(null, '', location.pathname + location.search);
+  var pw = fromLink || store.get();
+  if (pw) open(pw).catch(function (err) { if (!fromLink) store.clear(); showLock(fromLink ? why(err) : ''); });
+  else showLock();
+})();
+</script>
+</body>
+</html>

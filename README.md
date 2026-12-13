@@ -19,6 +19,7 @@ Nikola Kočović's personal website. Plain HTML and CSS, with no build step.
 | `projects/` | Project PDFs (e.g. the SYPT Ring Fountain presentation) |
 | `404.html` | The page shown for a link that doesn't exist |
 | `now/` | Private "what now" page: current and next calendar event, behind a password (see below) |
+| `ru/` | Private Russian version, for one person. Not linked from any page, not in the sitemap, `noindex`. The page is encrypted in `ru/content.json` and opens with a password (or a link ending in `#<password>`). Rebuild with `RU_PASSWORD=... python scripts/ru_build.py ru-content.html`; the plaintext `ru-content.html` is kept outside this public repo. It does not update by itself when the English page changes. |
 | `og.png` | The picture shown when a link to the site is shared |
 | `sitemap.xml`, `robots.txt` | Tell search engines which pages exist |
 | `cv.pdf`, `cv-sr.pdf` | CV, English and Serbian, one page. Built from `cv-source/cv.tex` and `cv-source/cv-sr.tex` with `pdflatex` (the Serbian one needs the Cyrillic LaTeX fonts). |
