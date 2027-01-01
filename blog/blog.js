@@ -85,6 +85,20 @@
       body.hidden = true;
     };
 
+    // search engines: each post gets its own description and one address. The Serbian page shows
+    // the same text as the English one, so both name the page in the post's own language.
+    var describe = function (post) {
+      var link = document.createElement('link');
+      link.rel = 'canonical';
+      link.href = 'https://nkocovic.github.io/' + (post.lang === 'sr' ? 'sr/' : '') + 'blog/post.html?p=' + slug;
+      document.head.appendChild(link);
+      if (!post.summary) return;
+      var meta = document.createElement('meta');
+      meta.name = 'description';
+      meta.content = post.summary;
+      document.head.appendChild(meta);
+    };
+
     if (!/^[a-z0-9-]+$/.test(slug)) {
       showMessage(text.missing);
     } else {
@@ -92,6 +106,7 @@
         var post = posts.filter(function (p) { return p.slug === slug; })[0];
         if (!post) return showMessage(text.missing);
         document.title = post.title + ' — Nikola Kočović';
+        describe(post);
         title.textContent = post.title;
         var time = document.getElementById('post-date');
         time.dateTime = post.date;

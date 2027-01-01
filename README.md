@@ -50,6 +50,8 @@ Nikola Kočović's personal website. Plain HTML and CSS, with no build step.
 4. Photos: put the file in `blog/images/` and write `![Description](/blog/images/photo.jpg "Caption")`.
    The caption in quotes is optional and appears under the photo.
 
+5. Add the post's address to `sitemap.xml`, so search engines find it. New PDFs go there too.
+
 Don't put the title at the top of the Markdown file: it comes from `posts.json`.
 
 ## Editing a tier list
